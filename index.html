@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ADVANCED SEO Meta Tags & Description -->
+    <meta name="description" content="GOAT TOPUP - বাংলাদেশের সবচেয়ে বিশ্বস্ত ও কম দামে Free Fire Diamond TopUp করার ওয়েবসাইট। এখানে UID এর মাধ্যমে খুব দ্রুত ও নিরাপদে ডায়মন্ড টপআপ করা হয়।">
+    <meta name="keywords" conent="GOAT TOPUP, goat top up bd, free fire diamond top up, cheap diamond topup bangladesh, trusted topup site bd, fast uid topup, ff diamond topup">
+    <meta name="author" content="GOAT TOPUP">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="Bengali">
+    <meta name="revisit-after" content="1 days">
+
+    <!-- Open Graph (OG) Meta Tags for Social Media Sharing -->
+    <meta property="og:title" content="GOAT TOPUP - BD's Best & Trusted TopUp Site">
+    <meta property="og:description" content="বাংলাদেশের সবচেয়ে বিশ্বস্ত ও কম দামে Free Fire Diamond TopUp করুন। UID এর মাধ্যমে খুব দ্রুত ডায়মন্ড পান GOAT TOPUP থেকে।">
+    <meta property="og:image" content="https://i.postimg.cc/j5c0BJ4K/20260222_154637.png">
+    <meta property="og:url" content="https://goattopup.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GOAT TOPUP">
+
+    <!-- Google Schema Markup for Top Search Ranking -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "GOAT TOPUP",
+      "alternateName": "Goat Top Up BD",
+      "url": "https://goattopup.com/",
+      "description": "বাংলাদেশের সবচেয়ে বিশ্বস্ত ও কম দামে Free Fire Diamond TopUp করার ওয়েবসাইট।",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://goattopup.com/?search={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <title>GOAT TOPUP - BD's Best TopUp Site</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Fiebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8fafc; 
+        }
+        
+        /* Text Selection Allowed globally */
+        body, p, h1, h2, h3, h4, h5, h6, span, div, input, textarea {
+            user-select: auto !important;
+            -webkit-user-select: auto !important;
+        }
+        /* Keep buttons unselectable for clean UI */
+        button, a,[onclick], .no-select {
+            user-select: none !important;
+            -webkit-user-select: none !important;
+        }
+
+        .app-container {
+            width: 100%;
+            margin: 0 auto;
+            background-color: #f8fafc;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .active-tab { color: #dc2626 !important; }
+        .hidden { display: none !important; }
+        
+        @keyframes fadeInUp { 
+            from { opacity: 0; transform: scale(0.95); } 
+            to { opacity: 1; transform: scale(1); } 
+        }
+        .animate-fade-in { animation: fadeInUp 0.4s ease-out forwards; }
+
+        .product-card {
+            border: 1px solid #e2e8f0; background: white; padding: 10px; border-radius: 8px;
+            display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease;
+        }
+        .product-card:hover:not(.opacity-50) { border-color: #fca5a5; }
+        .product-card.selected { border: 1.5px solid #dc2626; background-color: #fef2f2; }
+        .product-card.opacity-50 { cursor: not-allowed; background-color: #f9fafb; opacity: 0.6; }
+        
+        .product-bullet { height: 8px; width: 8px; background-color: #cbd5e1; border-radius: 50%; margin-right: 8px; flex-shrink: 0; }
+        .product-card.selected .product-bullet { background-color: #dc2626; }
+        
+        #fab-container.is-open #fab-toggler { background-color: #dc2626; }
+        #fab-container.is-open #fab-icon-open { transform: rotate(-180deg) scale(0); opacity: 0; }
+        #fab-container.is-open #fab-icon-close { transform: scale(1) rotate(0); opacity: 1; }
+        #fab-container.is-open #fab-options { transform: translateY(0); opacity: 1; pointer-events: auto; }
+
+        .payment-option-card {
+            transition: all 0.3s ease; border: 2px solid transparent; cursor: pointer; padding: 6px;
+            border-radius: 12px; position: relative; display: flex; flex-direction: column;
+            justify-content: space-between; align-items: center;
+        }
+        .payment-option-card.selected { border-width: 2px; transform: scale(1.02); box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1); }
+        .wallet-pay-card { background: linear-gradient(135deg, #fef2f2, #fee2e2); }
+        .wallet-pay-card.selected { border-color: #dc2626; background: linear-gradient(135deg, #fecaca, #fecaca); }
+        .instant-pay-card { background: linear-gradient(135deg, #fff7ed, #ffedd5); }
+        .instant-pay-card.selected { border-color: #ea580c; background: linear-gradient(135deg, #fed7aa, #fed7aa); }
+        
+        .selection-checkmark {
+            position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 50%;
+            background: #22c55e; color: white; display: flex; align-items: center; justify-content: center;
+            font-size: 9px; opacity: 0; transition: opacity 0.2s ease; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 10;
+        }
+        .payment-option-card.selected .selection-checkmark { opacity: 1; }
+
+        .instruction-step { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+        .step-number {
+            width: 22px; height: 22px; background-color: #dc2626; color: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; flex-shrink: 0;
+        }
+        .copy-btn { background-color: #dc2626; color: white; border: none; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; margin-left: 8px; }
+        .copy-btn:hover { background-color: #b91c1c; }
+        .verify-btn { background-color: #dc2626; color: white; width: 100%; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 15px; border: none; cursor: pointer; margin-top: 16px; }
+        .verify-btn:hover { background-color: #b91c1c; }
+        .transaction-input { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 15px; margin: 16px 0; text-align: center; font-weight: 500; }
+        .transaction-input:focus { border-color: #dc2626; outline: none; }
+        .method-header { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+        .method-icon { width: 28px; height: 28px; object-fit: contain; }
+        .amount-box { background-color: #fee2e2; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold; font-size: 18px; color: #dc2626; margin-bottom: 16px; }
+        
+        .google-btn { background: white; border: 1px solid #4285F4; color: #444; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 16px; border-radius: 40px; font-weight: 500; font-size: 13px; margin: 15px auto; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(66,133,244,0.1); width: fit-content; min-width: 200px; cursor: pointer; }
+        .google-btn:hover { background: #f8f9fa; box-shadow: 0 4px 12px rgba(66,133,244,0.2); }
+        .google-btn img { width: 18px; height: 18px; }
+        
+        .divider { display: flex; align-items: center; text-align: center; margin: 20px 0; }
+        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid #e2e8f0; }
+        .divider span { padding: 0 10px; color: #64748b; font-weight: 500; font-size: 11px; }
+
+        .auth-logo { width: 140px !important; height: auto !important; max-width: 80% !important; margin: 0 auto 16px auto !important; display: block !important; }
+        .header-logo { height: 40px !important; width: auto !important; max-width: 130px !important; object-fit: contain !important; }
+
+        .profile-icon { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer; }
+        .profile-icon-placeholder { width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 18px; cursor: pointer; border: 2px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+        header { padding: 8px 12px; background: white; }
+        .main-container { padding: 4px 8px 160px 8px; max-width: 1200px; margin: 0 auto; }
+
+        .auth-buttons { display: flex; gap: 6px; margin-left: 8px; }
+        .auth-btn { padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .login-btn { background: #dc2626; color: white; border: none; }
+        .login-btn:hover { background: #b91c1c; }
+        .register-btn { background: white; color: #dc2626; border: 1px solid #dc2626; }
+        .register-btn:hover { background: #fef2f2; }
+
+        /* ADVANCED POPUP MODAL */
+        #notice-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px);
+            display: flex; align-items: center; justify-content: center; z-index: 9999;
+        }
+        #notice-modal .modal-content {
+            background: white; max-width: 90%; width: 360px;
+            border-radius: 16px; text-align: center; overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            transform: scale(0.9); animation: popUpAnim 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes popUpAnim { to { transform: scale(1); } }
+        
+        .modal-img-container { width: 100%; display: none; background: #f1f5f9; min-height: 100px; }
+        .modal-img-container img { width: 100%; height: auto; object-fit: cover; display: block; }
+        
+        .modal-body { padding: 20px 16px; }
+        .modal-body p { font-size: 14px; color: #475569; margin-bottom: 20px; white-space: pre-wrap; line-height: 1.5; font-weight: 500; }
+        .modal-btn-tele {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            background: #24A1DE;
+            color: white; border: none; padding: 12px 16px; border-radius: 10px;
+            font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 4px 10px rgba(36, 161, 222, 0.3);
+            transition: all 0.2s; width: 100%; text-decoration: none; margin-bottom: 10px;
+        }
+        .modal-btn-tele:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(36, 161, 222, 0.4); }
+        .modal-btn-close {
+            background: #b91c1c; color: white; border: none; padding: 10px 16px; border-radius: 20px;
+            font-weight: bold; font-size: 13px; cursor: pointer; transition: all 0.2s; width: 60%; margin: 0 auto; display: block;
+        }
+        .modal-btn-close:hover { background: #991b1b; }
+
+        .branded-option-card { transition: all 0.2s; }
+        .branded-option-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1); }
+        .rules-text { white-space: pre-wrap; word-wrap: break-word; line-height: 1.5; }
+
+        /* Notice Box Style */
+        .static-notice-box {
+            background-color: #dc2626;
+            color: white;
+            padding: 10px 12px;
+            border-radius: 8px;
+            position: relative;
+            margin: 0 0 12px 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Allow vertical scroll on touch, block horizontal native scroll */
+        .touch-pan-y { touch-action: pan-y; }
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="main-app">
+
+    <!-- ADVANCED NOTICE MODAL -->
+    <div id="notice-modal" class="hidden">
+        <div class="modal-content">
+            <div id="modal-img-wrapper" class="modal-img-container">
+                <img id="modal-notice-img" src="" alt="Notice">
+            </div>
+            <div class="modal-body">
+                <p id="modal-notice-text">সকল প্রকার গিভওয়ে ও অফার সম্পর্কে জানতে ক্লিক করে আমাদের Telegram Channel এ জয়েন করুন।</p>
+                <a id="modal-telegram-link" href="#" target="_blank" class="modal-btn-tele no-select">
+                    <i class="fab fa-telegram-plane"></i> টেলিগ্রাম - ক্লিক করুন
+                </a>
+                <button onclick="closeNoticeModal()" class="modal-btn-close no-select">
+                    <i class="fas fa-times"></i> CLOSE
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOADING SCREEN -->
+    <div id="loading-screen" class="min-h-screen flex flex-col items-center justify-center p-6 bg-white z-50 fixed inset-0">
+        <div class="w-full max-w-sm text-center mx-auto">
+            <img src="https://imagizer.imageshack.com/img923/7397/UPtNjZ.jpg" class="h-20 mx-auto mb-4 object-contain" alt="Logo">
+            <div class="w-10 h-10 border-4 border-red-200 border-t-red-600 rounded-full animate-spin mx-auto"></div>
+            <p class="text-gray-500 mt-4 text-xs font-medium">অপেক্ষা করুন, সব কিছু লোড হচ্ছে...</p>
+        </div>
+    </div>
+
+    <!-- AUTH SECTION -->
+    <section id="auth-sec" class="min-h-screen flex flex-col items-center justify-center p-4 bg-white z-50 fixed inset-0 hidden">
+        <div class="w-full max-w-sm mx-auto">
+            <div class="text-center mb-6">
+                <img id="auth-logo-img" src="https://i.postimg.cc/j5c0BJ4K/20260222_154637.png" class="auth-logo object-contain" alt="Auth Logo">
+                <p class="text-gray-500 text-xs mt-2">GOAT TOPUP</p>
+            </div>
+
+            <div class="flex bg-gray-100 p-1 rounded-lg mb-6">
+                <button onclick="toggleAuth('login')" id="btn-login-view" class="w-1/2 py-2 rounded-md font-bold text-xs bg-white shadow text-red-600 transition">Login</button>
+                <button onclick="toggleAuth('register')" id="btn-reg-view" class="w-1/2 py-2 rounded-md font-bold text-xs text-gray-500 transition">Register</button>
+            </div>
+
+            <div id="login-form">
+                <input type="email" id="login-email" placeholder="Email Address" class="w-full bg-gray-50 border border-gray-300 p-3 rounded-lg focus:outline-none focus:border-red-500 mb-3 text-sm">
+                <input type="password" id="login-pass" placeholder="Password" class="w-full bg-gray-50 border border-gray-300 p-3 rounded-lg focus:outline-none focus:border-red-500 mb-4 text-sm">
+                <button onclick="handleLogin()" class="w-full bg-red-600 text-white py-3 rounded-lg font-bold shadow hover:bg-red-700 transition text-sm">LOG IN</button>
+            </div>
+
+            <div id="register-form" class="hidden">
+                <input type="text" id="reg-name" placeholder="Full Name" class="w-full bg-gray-50 border border-gray-300 p-3 rounded-lg focus:outline-none focus:border-red-500 mb-3 text-sm">
+                <input type="email" id="reg-email" placeholder="Email Address" class="w-full bg-gray-50 border border-gray-300 p-3 rounded-lg focus:outline-none focus:border-red-500 mb-3 text-sm">
+                <input type="number" id="reg-phone" placeholder="Phone Number" class="w-full bg-gray-50 border border-gray-300 p-3 rounded-lg focus:outline-none focus:border-red-500 mb-3 text-sm">
+                <input type="password" id="reg-pass" placeholder="Password (6+ chars)" class="w-full bg-gray-50 border border-gray-300 p-3 rounded-lg focus:outline-none focus:border-red-500 mb-4 text-sm">
+                <button onclick="handleRegister()" class="w-full bg-gray-800 text-white py-3 rounded-lg font-bold shadow hover:bg-gray-900 transition text-sm">CREATE ACCOUNT</button>
+            </div>
+
+            <div class="divider" id="google-divider"><span>OR</span></div>
+
+            <div class="flex justify-center" id="google-login-wrap">
+                <button onclick="handleGoogleSignIn()" class="google-btn">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                    <span>Continue with Google</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- APP CONTENT -->
+    <div id="app-content" class="hidden relative h-full">
+        
+        <!-- Header -->
+        <header class="bg-white sticky top-0 z-40 flex justify-between items-center shadow-sm px-3 md:px-8">
+            <div class="flex items-center gap-1">
+                <img id="header-logo-img" src="https://i.postimg.cc/j5c0BJ4K/20260222_154637.png" class="header-logo object-contain" alt="Header Logo">
+            </div>
+            <div class="flex items-center gap-2 md:gap-4">
+                <!-- Wallet Icon -->
+                <div id="wallet-icon-container" class="hidden wallet-icon">
+                    <div class="bg-red-500 px-3 py-1.5 rounded-full text-[11px] md:text-sm font-bold text-white border border-red-600 shadow-md">
+                        <i class="fas fa-wallet mr-1"></i> ৳ <span id="header-balance">0</span>
+                    </div>
+                </div>
+                
+                <!-- Profile Section -->
+                <div id="profile-section">
+                    <div id="auth-buttons" class="auth-buttons">
+                        <button onclick="showAuthModal('login')" class="auth-btn login-btn">Login</button>
+                        <button onclick="showAuthModal('register')" class="auth-btn register-btn">Register</button>
+                    </div>
+                    
+                    <div id="profile-icon-container" class="hidden">
+                        <img id="profile-image" src="" class="profile-icon hidden" onclick="showSec('account')" alt="Profile">
+                        <div id="profile-placeholder" class="profile-icon-placeholder hidden" onclick="showSec('account')">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <main class="relative pb-24 main-container pt-3">
+            
+            <!-- HOME SECTION -->
+            <section id="home-sec" class="animate-fade-in">
+                
+                <!-- Notice Box -->
+                <div id="notice-section-bar" class="static-notice-box hidden">
+                    <button onclick="closeNoticeBar()" class="absolute top-1 right-2 text-white/80 hover:text-white transition text-xs">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <h3 class="font-bold text-xs mb-1 text-white">Notice</h3>
+                    <p id="notice-text" class="text-[11px] md:text-sm leading-relaxed text-white/95 whitespace-pre-wrap">Loading...</p>
+                </div>
+
+                <!-- Dynamic Slider with Touch/Drag support -->
+                <div id="banner-container" class="rounded-xl overflow-hidden shadow-sm h-44 md:h-72 lg:h-96 bg-gray-200 relative group touch-pan-y">
+                    <div id="slider-wrapper" class="flex h-full w-full transition-transform duration-500 ease-out cursor-grab active:cursor-grabbing">
+                    </div>
+                </div>
+                
+                <!-- Slider Dots (Below Banner) -->
+                <div id="slider-dots" class="flex justify-center gap-1.5 mt-3 mb-6"></div>
+                
+                <!-- Games List -->
+                <div id="services-list" class="space-y-5 mb-6">
+                    <div class="col-span-full text-center py-8"><i class="fas fa-spinner fa-spin text-red-500"></i> Loading Games...</div>
+                </div>
+
+                <!-- LATEST 5 ORDERS -->
+                <div class="mt-8 mb-6 max-w-4xl mx-auto">
+                    <h3 class="text-center font-bold text-slate-700 text-lg md:text-xl mb-4 font-serif border-b pb-1.5">Latest Orders</h3>
+                    <div id="latest-orders-list" class="space-y-2 px-1">
+                        <div class="bg-white p-3 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between animate-pulse">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full"></div>
+                                <div>
+                                    <div class="h-3 bg-gray-200 rounded w-20 mb-1.5"></div>
+                                    <div class="h-2 bg-gray-200 rounded w-28"></div>
+                                </div>
+                            </div>
+                            <div class="h-5 bg-gray-200 rounded-full w-16"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer -->
+                <div class="mt-8 bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-gray-100 max-w-5xl mx-auto">
+                    <div class="text-center mb-5">
+                        <img id="about-logo-img" src="https://placehold.co/150x50?text=Logo" class="h-14 md:h-20 mx-auto object-contain mb-2" alt="Footer Logo">
+                        <h2 id="about-site-name" class="text-base md:text-xl font-bold text-gray-800">GOAT TOPUP</h2>
+                        <p class="text-xs md:text-base text-gray-500 mt-0.5">Free Fire Diamond TopUp<br>Largest TopUp Site In Bangladesh</p>
+                    </div>
+
+                    <p class="text-[11px] md:text-sm text-center text-gray-600 mb-5 px-3 md:px-10 leading-relaxed bg-gray-50 py-3 rounded-xl border border-gray-100">
+                        <b>নোটিশ:</b> যেকোন অর্ডার জনিত সমস্যায় মেসেজারে অর্ডারের স্ক্রিনশট এবং পেমেন্টের ট্রানজেকশন আইডি লিখে মেসেজ দিন। ১৮ বছরের নিচে অভিভাবকের অনুমতি ছাড়া অর্ডার করা সম্পূর্ণভাবে নিষিদ্ধ।
+                    </p>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                        <a id="about-facebook" href="#" target="_blank" class="flex items-center justify-center gap-2 bg-gray-50 p-3 rounded-xl border border-gray-200 hover:bg-gray-100 transition no-underline">
+                            <i class="fab fa-facebook-f text-lg text-[#1877F2]"></i> <span class="font-semibold text-xs text-gray-700">Facebook</span>
+                        </a>
+                        <a id="about-youtube" href="#" target="_blank" class="flex items-center justify-center gap-2 bg-gray-50 p-3 rounded-xl border border-gray-200 hover:bg-gray-100 transition no-underline">
+                            <i class="fab fa-youtube text-lg text-[#FF0000]"></i> <span class="font-semibold text-xs text-gray-700">YouTube</span>
+                        </a>
+                        <a id="about-telegram" href="#" target="_blank" class="flex items-center justify-center gap-2 bg-gray-50 p-3 rounded-xl border border-gray-200 hover:bg-gray-100 transition no-underline">
+                            <i class="fab fa-telegram-plane text-lg text-[#0088cc]"></i> <span class="font-semibold text-xs text-gray-700">Telegram</span>
+                        </a>
+                        <a id="about-whatsapp" href="#" target="_blank" class="flex items-center justify-center gap-2 bg-gray-50 p-3 rounded-xl border border-gray-200 hover:bg-gray-100 transition no-underline">
+                            <i class="fab fa-whatsapp text-lg text-[#25D366]"></i> <span class="font-semibold text-xs text-gray-700">WhatsApp</span>
+                        </a>
+                    </div>
+                    
+                    <h3 class="font-bold text-gray-800 text-base md:text-lg text-center mb-4 border-b pb-1.5">Contact Us</h3>
+                    <div class="space-y-2.5 max-w-2xl mx-auto">
+                        <a id="contact-whatsapp" href="#" class="block bg-gray-50 p-3 rounded-xl border border-gray-200 hover:bg-gray-100 transition no-underline">
+                             <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <i class="fab fa-whatsapp text-green-500 text-lg"></i>
+                                    <span class="font-semibold text-[13px] md:text-base text-gray-700">Whatsapp HelpLine</span>
+                                </div>
+                                <span class="text-[10px] md:text-sm text-gray-500 bg-white px-2 py-1 rounded shadow-sm border border-gray-100">সকাল ৮টা থেকে রাত ১২টা</span>
+                            </div>
+                        </a>
+                        <a id="contact-telegram" href="#" class="block bg-gray-50 p-3 rounded-xl border border-gray-200 hover:bg-gray-100 transition no-underline">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <i class="fab fa-telegram-plane text-[#0088cc] text-lg"></i>
+                                    <span class="font-semibold text-[13px] md:text-base text-gray-700">Telegram HelpLine</span>
+                                </div>
+                                <span class="text-[10px] md:text-sm text-gray-500 bg-white px-2 py-1 rounded shadow-sm border border-gray-100">সকাল ৮টা থেকে রাত ১২টা</span>
+                            </div>
+                        </a>
+                        <a id="contact-facebook" href="#" class="block bg-gray-50 p-3 rounded-xl border border-gray-200 hover:bg-gray-100 transition no-underline">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <i class="fab fa-facebook-f text-blue-600 text-lg"></i>
+                                    <span class="font-semibold text-[13px] md:text-base text-gray-700">Facebook HelpLine</span>
+                                </div>
+                                <span class="text-[10px] md:text-sm text-gray-500 bg-white px-2 py-1 rounded shadow-sm border border-gray-100">সকাল ৮টা থেকে রাত ১২টা</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="text-center border-t border-gray-200 pt-5 mt-6">
+                        <p class="text-[10px] md:text-sm text-gray-500">
+                            © 2026 GOAT TOPUP | All Rights Reserved<br>Developed By <a href="https://t.me/ffpanelhackseller" target="_blank" class="font-bold text-red-600 no-underline hover:underline mt-1 inline-block">Sharafat Shike</a>
+                        </p>
+                        <!-- SEO Description and Keywords in White Color -->
+                        <div class="text-[#ffffff] text-[8px] mt-4 select-none cursor-default text-justify">
+                            GOAT TOPUP - বাংলাদেশের সবচেয়ে বিশ্বস্ত ও কম দামে Free Fire Diamond TopUp করার ওয়েবসাইট। এখানে UID এর মাধ্যমে খুব দ্রুত ও নিরাপদে ডায়মন্ড টপআপ করা হয়। GOAT TOPUP, goat top up bd, free fire diamond top up, cheap diamond topup bangladesh, trusted topup site bd, fast uid topup, ff diamond topup, goat topup website, topup shop bd.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOPUP INTERFACE SECTION -->
+            <section id="topup-sec" class="hidden animate-fade-in pb-10 max-w-3xl mx-auto">
+                <div class="flex items-center gap-2 mb-3 p-1">
+                    <button onclick="appGoBack('home')" class="text-gray-600 hover:text-red-500 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200 no-select">
+                        <i class="fas fa-arrow-left text-lg"></i>
+                    </button>
+                    <h2 class="text-lg md:text-xl font-bold text-gray-800" id="topup-game-title">Game Name</h2>
+                </div>
+
+                <div class="bg-white p-3 md:p-4 rounded-xl shadow-sm flex items-center gap-3 mb-5 border border-gray-100">
+                    <img id="topup-game-img" src="" class="w-14 h-14 md:w-20 md:h-20 rounded-xl object-cover shadow-sm no-select border border-gray-100" alt="Game">
+                    <div>
+                        <h3 class="font-bold text-gray-800 text-[15px] md:text-lg" id="topup-sub-title">FF UID TOPUP</h3>
+                        <p class="text-[11px] md:text-sm text-gray-400 font-medium mt-0.5">Game / Topup</p>
+                    </div>
+                </div>
+
+                <!-- Step 1: Packages -->
+                <div class="bg-white p-3.5 md:p-5 rounded-xl shadow-sm mb-5 border border-gray-100">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="bg-red-600 text-white w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold shadow-sm">1</span>
+                        <h3 class="font-bold text-gray-700 text-sm md:text-base">Select Recharge</h3>
+                    </div>
+
+                    <div id="product-loader" class="text-center py-6 hidden">
+                        <i class="fas fa-spinner fa-spin text-red-500 text-2xl"></i>
+                    </div>
+
+                    <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 gap-2.5 md:gap-4 mb-2">
+                    </div>
+                    
+                    <a id="how-to-order-link" href="#" target="_blank" class="text-right text-[10px] md:text-sm text-gray-500 font-bold block mt-3 hover:text-red-600 no-select hidden transition">
+                        <i class="fas fa-external-link-square-alt mr-1"></i> কিভাবে অর্ডার করবেন ?
+                    </a>
+                </div>
+
+                <!-- Step 2: Account Info -->
+                <div class="bg-white p-3.5 md:p-5 rounded-xl shadow-sm mb-5 border border-gray-100" id="player-id-section">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="bg-red-600 text-white w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold shadow-sm">2</span>
+                        <h3 class="font-bold text-gray-700 text-sm md:text-base">Account Info</h3>
+                    </div>
+                    <label class="text-xs md:text-sm font-bold text-gray-600 mb-1.5 block pl-1">Player Id</label>
+                    <input type="number" id="game-player-id" placeholder="Player Id" class="w-full bg-gray-50 border border-gray-200 p-3 md:p-4 rounded-xl focus:outline-none focus:border-red-500 focus:bg-white transition font-bold text-gray-700 tracking-wider text-sm md:text-lg">
+                </div>
+
+                <!-- Step 3: Payment Method Selection -->
+                <div class="bg-white p-3.5 md:p-5 rounded-xl shadow-sm mb-5 border border-gray-100">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="bg-red-600 text-white w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold shadow-sm">3</span>
+                        <h3 class="font-bold text-gray-700 text-sm md:text-base">Select Payment</h3>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-2 gap-3 md:gap-5">
+                        <div id="wallet-pay-card" onclick="selectPaymentMethod('wallet')" class="wallet-pay-card payment-option-card no-select !h-24 md:!h-28">
+                            <div class="selection-checkmark"><i class="fas fa-check"></i></div>
+                            <div class="w-full h-12 md:h-16 mb-1.5 flex items-center justify-center rounded-lg overflow-hidden relative">
+                                <img id="wallet-pay-img" src="" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/100?text=Wallet'" alt="Wallet Pay">
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-[10px] md:text-sm uppercase tracking-wider">Wallet Pay</h4>
+                        </div>
+
+                        <div id="instant-pay-card" onclick="selectPaymentMethod('instant')" class="instant-pay-card payment-option-card no-select !h-24 md:!h-28">
+                            <div class="selection-checkmark"><i class="fas fa-check"></i></div>
+                            <div class="w-full h-12 md:h-16 mb-1.5 flex items-center justify-center rounded-lg overflow-hidden relative">
+                                <img id="instant-pay-img" src="" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/100?text=Instant'" alt="Instant Pay">
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-[10px] md:text-sm uppercase tracking-wider">Instant Pay</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 md:p-5 rounded-xl shadow-sm mb-5 border border-gray-100">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm md:text-base font-bold text-gray-600">Total Payable</span>
+                            <span class="text-xl md:text-2xl font-black text-red-600">৳ <span id="total-price">0</span></span>
+                        </div>
+                        <button id="buy-now-btn" onclick="processOrder()" class="w-full bg-indigo-900 text-white py-3 md:py-4 rounded-xl font-bold text-base md:text-lg shadow-lg hover:bg-indigo-950 transition flex justify-center items-center gap-2 active:scale-95 no-select">
+                             Buy Now
+                        </button>
+                        <div id="login-required-message" class="hidden mt-3 text-center text-xs md:text-sm text-orange-600 font-bold bg-orange-50 py-2 rounded border border-orange-100">
+                            ⚠️ Please login to purchase
+                        </div>
+                    </div>
+                </div>
+
+                <div id="game-rules-box" class="bg-red-50 border border-red-200 p-4 rounded-xl shadow-sm mb-5 hidden">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="fas fa-info-circle text-red-600 text-base"></i>
+                        <h3 class="font-bold text-gray-800 text-sm">Rules & Conditions</h3>
+                    </div>
+                    <p id="game-rules-text" class="text-[12px] md:text-sm text-gray-700 leading-relaxed font-medium rules-text">
+                    </p>
+                </div>
+            </section>
+
+            <!-- INSTANT PAY OPTIONS SECTION -->
+            <section id="instant-pay-options-sec" class="hidden animate-fade-in pb-10 max-w-3xl mx-auto">
+                <div class="flex items-center gap-2 mb-4 p-1">
+                    <button onclick="appGoBack('topup')" class="text-gray-600 hover:text-red-500 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200">
+                        <i class="fas fa-arrow-left text-lg"></i>
+                    </button>
+                    <h2 class="text-lg md:text-xl font-bold text-gray-800">Instant Pay</h2>
+                </div>
+                <div class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <img id="instant-options-logo" src="https://i.postimg.cc/j5c0BJ4K/20260222_154637.png" class="h-16 md:h-24 mx-auto mb-4 object-contain" alt="Logo">
+                    <p class="text-gray-600 text-[13px] md:text-base mb-6 font-medium">আমাদের ওয়েবসাইটে দিন রাত ২৪ ঘণ্টা টপআপ চালু থাকে।</p>
+                    <div class="bg-red-600 text-white font-bold py-3 px-6 rounded-xl mb-6 shadow-sm text-sm md:text-lg">মোবাইল ব্যাংকিং</div>
+                    <div class="grid grid-cols-3 gap-3 md:gap-6">
+                        <div onclick="selectInstantMethod('bKash')" class="branded-option-card bg-white p-4 md:p-6 rounded-xl flex flex-col items-center justify-center cursor-pointer border-2 border-gray-50 hover:border-pink-500 shadow-sm no-select">
+                            <img src="https://i.ibb.co.com/9kCCTNsx/1656227518bkash-logo-png.png" class="w-12 h-12 md:w-16 md:h-16 object-contain mb-2" alt="bKash">
+                            <span class="text-[11px] md:text-sm font-bold text-gray-600">bKash</span>
+                        </div>
+                        <div onclick="selectInstantMethod('Nagad')" class="branded-option-card bg-white p-4 md:p-6 rounded-xl flex flex-col items-center justify-center cursor-pointer border-2 border-gray-50 hover:border-orange-500 shadow-sm no-select">
+                            <img src="https://i.ibb.co.com/VcqJTvpn/Nagad-Logo-horizontally-og.png" class="w-14 h-12 md:w-20 md:h-16 object-contain mb-2" alt="Nagad">
+                            <span class="text-[11px] md:text-sm font-bold text-gray-600">Nagad</span>
+                        </div>
+                        <div onclick="selectInstantMethod('Rocket')" class="branded-option-card bg-white p-4 md:p-6 rounded-xl flex flex-col items-center justify-center cursor-pointer border-2 border-gray-50 hover:border-purple-500 shadow-sm no-select">
+                            <img src="https://i.ibb.co.com/wFZkNM48/rocket-color-logo-mobile-banking-icon-free-png.png" class="w-10 h-12 md:w-14 md:h-16 object-contain mb-2" alt="Rocket">
+                            <span class="text-[11px] md:text-sm font-bold text-gray-600">Rocket</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INSTANT PAYMENT INSTRUCTION PAGES -->
+            <section id="instant-payment-bkash-sec" class="hidden animate-fade-in max-w-3xl mx-auto">
+                <div class="flex items-center gap-2 mb-4 p-1">
+                    <button onclick="appGoBack('instant-pay-options')" class="text-gray-600 hover:text-red-500 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200">
+                        <i class="fas fa-arrow-left text-lg"></i>
+                    </button>
+                    <div class="method-header mb-0">
+                        <img src="https://i.ibb.co.com/9kCCTNsx/1656227518bkash-logo-png.png" class="method-icon w-8 h-8" alt="bKash">
+                        <h2 class="text-lg md:text-xl font-bold text-gray-800">bKash এ টাকা পাঠান</h2>
+                    </div>
+                </div>
+                <div class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="amount-box text-xl md:text-2xl py-3" id="instant-bkash-amount-display">৳ 0</div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">1</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">*247# ডায়াল করুন অথবা bKash অ্যাপে যান।</p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">2</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">"Send Money" -এ ক্লিক করুন।</p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">3</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">প্রাপকের নম্বর হিসেবে এই নম্বরটি লিখুনঃ</p><div class="flex items-center mt-2 bg-gray-50 p-3 rounded-xl border border-gray-200"><span class="font-mono font-bold text-base md:text-xl text-gray-800 flex-1" id="instant-bkash-number">01719210307</span><button onclick="copyText(document.getElementById('instant-bkash-number').innerText)" class="copy-btn no-select px-3 py-1.5 text-[10px] md:text-sm"><i class="far fa-copy mr-1"></i> Copy</button></div></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">4</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">টাকার পরিমাণঃ <span class="font-bold text-red-600 text-base md:text-lg" id="instant-bkash-amount">0</span></p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">5</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">সবকিছু ঠিক থাকলে পিন দিয়ে সেন্ড করুন।</p></div></div>
+                    <p class="text-center text-gray-600 font-medium mt-6 mb-2 bg-blue-50 py-2.5 rounded-lg border border-blue-100 text-[12px] md:text-sm">Transaction ID দিন এবং VERIFY বাটনে ক্লিক করুন।</p>
+                    <input type="text" id="instant-bkash-trx" placeholder="ট্রানজেকশন আইডি দিন" class="transaction-input text-base md:text-lg py-3 md:py-4">
+                    <button onclick="verifyInstantPayment('bKash')" class="verify-btn no-select py-3 md:py-4 text-sm md:text-lg">VERIFY PAYMENT</button>
+                </div>
+            </section>
+
+            <section id="instant-payment-nagad-sec" class="hidden animate-fade-in max-w-3xl mx-auto">
+                <div class="flex items-center gap-2 mb-4 p-1">
+                    <button onclick="appGoBack('instant-pay-options')" class="text-gray-600 hover:text-red-500 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200">
+                        <i class="fas fa-arrow-left text-lg"></i>
+                    </button>
+                    <div class="method-header mb-0"><img src="https://i.ibb.co.com/VcqJTvpn/Nagad-Logo-horizontally-og.png" class="method-icon w-10 h-8" alt="Nagad"><h2 class="text-lg md:text-xl font-bold text-gray-800">Nagad এ টাকা পাঠান</h2></div>
+                </div>
+                <div class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="amount-box text-xl md:text-2xl py-3" id="instant-nagad-amount-display">৳ 0</div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">1</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">*167# ডায়াল করুন অথবা Nagad অ্যাপে যান।</p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">2</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">"Send Money" -এ ক্লিক করুন।</p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">3</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">প্রাপক নম্বর হিসেবে এই নম্বরটি লিখুনঃ</p><div class="flex items-center mt-2 bg-gray-50 p-3 rounded-xl border border-gray-200"><span class="font-mono font-bold text-base md:text-xl text-gray-800 flex-1" id="instant-nagad-number">01776937152</span><button onclick="copyText(document.getElementById('nagad-number').innerText)" class="copy-btn no-select px-3 py-1.5 text-[10px] md:text-sm"><i class="far fa-copy mr-1"></i> Copy</button></div></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">4</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">টাকার পরিমাণঃ <span class="font-bold text-red-600 text-base md:text-lg" id="instant-nagad-amount">0</span></p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">5</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">সবকিছু ঠিক থাকলে পিন দিয়ে সেন্ড করুন।</p></div></div>
+                    <p class="text-center text-gray-600 font-medium mt-6 mb-2 bg-blue-50 py-2.5 rounded-lg border border-blue-100 text-[12px] md:text-sm">Transaction ID দিন এবং VERIFY বাটনে ক্লিক করুন।</p>
+                    <input type="text" id="instant-nagad-trx" placeholder="ট্রানজেকশন আইডি দিন" class="transaction-input text-base md:text-lg py-3 md:py-4">
+                    <button onclick="verifyInstantPayment('Nagad')" class="verify-btn no-select py-3 md:py-4 text-sm md:text-lg">VERIFY PAYMENT</button>
+                </div>
+            </section>
+
+            <section id="instant-payment-rocket-sec" class="hidden animate-fade-in max-w-3xl mx-auto">
+                <div class="flex items-center gap-2 mb-4 p-1">
+                    <button onclick="appGoBack('instant-pay-options')" class="text-gray-600 hover:text-red-500 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200">
+                        <i class="fas fa-arrow-left text-lg"></i>
+                    </button>
+                    <div class="method-header mb-0"><img src="https://i.ibb.co.com/wFZkNM48/rocket-color-logo-mobile-banking-icon-free-png.png" class="method-icon w-8 h-8" alt="Rocket"><h2 class="text-lg md:text-xl font-bold text-gray-800">Rocket এ টাকা পাঠান</h2></div>
+                </div>
+                <div class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="amount-box text-xl md:text-2xl py-3" id="instant-rocket-amount-display">৳ 0</div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">1</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">*322# ডায়াল করুন অথবা Rocket অ্যাপে যান।</p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">2</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">"Send Money" -এ ক্লিক করুন।</p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">3</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">প্রাপক নম্বর হিসেবে এই নম্বরটি লিখুনঃ</p><div class="flex items-center mt-2 bg-gray-50 p-3 rounded-xl border border-gray-200"><span class="font-mono font-bold text-base md:text-xl text-gray-800 flex-1" id="instant-rocket-number">01776937153</span><button onclick="copyText(document.getElementById('instant-rocket-number').innerText)" class="copy-btn no-select px-3 py-1.5 text-[10px] md:text-sm"><i class="far fa-copy mr-1"></i> Copy</button></div></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">4</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">টাকার পরিমাণঃ <span class="font-bold text-red-600 text-base md:text-lg" id="instant-rocket-amount">0</span></p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">5</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">সবকিছু ঠিক থাকলে পিন দিয়ে সেন্ড করুন।</p></div></div>
+                    <p class="text-center text-gray-600 font-medium mt-6 mb-2 bg-blue-50 py-2.5 rounded-lg border border-blue-100 text-[12px] md:text-sm">Transaction ID দিন এবং VERIFY বাটনে ক্লিক করুন।</p>
+                    <input type="text" id="rocket-trx" placeholder="ট্রানজেকশন আইডি দিন" class="transaction-input text-base md:text-lg py-3 md:py-4">
+                    <button onclick="verifyInstantPayment('Rocket')" class="verify-btn no-select py-3 md:py-4 text-sm md:text-lg">VERIFY PAYMENT</button>
+                </div>
+            </section>
+
+            <!-- ADD MONEY SECTION -->
+            <section id="addmoney-sec" class="hidden animate-fade-in max-w-3xl mx-auto">
+                <div class="flex items-center gap-2 mb-4 p-1">
+                    <button onclick="goToHome()" class="text-gray-600 hover:text-red-500 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200">
+                        <i class="fas fa-arrow-left text-lg"></i>
+                    </button>
+                    <h2 class="text-lg md:text-xl font-bold text-gray-800">Add Money</h2>
+                </div>
+                <div class="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-gray-100 mb-5">
+                    <label class="text-sm md:text-base font-bold text-gray-700 mb-2 block">Enter Amount (৳)</label>
+                    <input type="number" id="deposit-custom-amount" placeholder="e.g. 500" class="w-full bg-gray-50 border border-gray-200 p-3 md:p-4 rounded-xl focus:outline-none focus:border-red-500 text-base md:text-lg font-bold">
+                </div>
+                <button onclick="proceedToAddMoneyOptions()" class="w-full bg-red-600 text-white py-3 md:py-4 rounded-xl font-bold shadow-lg hover:bg-red-700 transition text-sm md:text-lg mb-8 no-select">PROCEED TO ADD MONEY</button>
+
+                <!-- YouTube Tutorial Video -->
+                <div id="add-money-video-container" class="hidden bg-white p-3 md:p-4 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex items-center gap-2 mb-3 justify-center bg-red-50 py-2 rounded-lg">
+                        <i class="fab fa-youtube text-red-600 text-lg"></i>
+                        <h3 class="font-bold text-red-700 text-[13px] md:text-base">কিভাবে টাকা এড করবেন? (টিউটোরিয়াল)</h3>
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-sm border border-gray-200 aspect-video relative bg-black">
+                        <iframe id="add-money-video-iframe" class="w-full h-full absolute top-0 left-0" src="" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ADD MONEY OPTIONS SECTION -->
+            <section id="addmoney-options-sec" class="hidden animate-fade-in pb-10 max-w-3xl mx-auto">
+                <div class="flex items-center gap-2 mb-4 p-1">
+                    <button onclick="appGoBack('addmoney')" class="text-gray-600 hover:text-red-500 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200">
+                        <i class="fas fa-arrow-left text-lg"></i>
+                    </button>
+                    <h2 class="text-lg md:text-xl font-bold text-gray-800">Select Method</h2>
+                </div>
+                <div class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <img id="addmoney-options-logo" src="https://i.postimg.cc/j5c0BJ4K/20260222_154637.png" class="h-16 md:h-24 mx-auto mb-4 object-contain" alt="Logo">
+                    <p class="text-gray-600 text-[13px] md:text-base mb-6 font-medium">আমাদের ওয়েবসাইটে দিন রাত ২৪ ঘণ্টা টাকা এড করা যায়।</p>
+                    <div class="bg-red-600 text-white font-bold py-3 px-6 rounded-xl mb-6 shadow-sm text-sm md:text-lg">মোবাইল ব্যাংকিং নির্বাচন করুন</div>
+                    <div class="grid grid-cols-3 gap-3 md:gap-6">
+                        <div onclick="showDepositPage('bKash')" class="branded-option-card bg-white p-4 md:p-6 rounded-xl flex flex-col items-center justify-center cursor-pointer border-2 border-gray-50 hover:border-pink-500 shadow-sm no-select">
+                            <img src="https://i.ibb.co.com/9kCCTNsx/1656227518bkash-logo-png.png" class="w-12 h-12 md:w-16 md:h-16 object-contain mb-2" alt="bKash">
+                            <span class="text-[11px] md:text-sm font-bold text-gray-600">bKash</span>
+                        </div>
+                        <div onclick="showDepositPage('Nagad')" class="branded-option-card bg-white p-4 md:p-6 rounded-xl flex flex-col items-center justify-center cursor-pointer border-2 border-gray-50 hover:border-orange-500 shadow-sm no-select">
+                            <img src="https://i.ibb.co.com/VcqJTvpn/Nagad-Logo-horizontally-og.png" class="w-14 h-12 md:w-20 md:h-16 object-contain mb-2" alt="Nagad">
+                            <span class="text-[11px] md:text-sm font-bold text-gray-600">Nagad</span>
+                        </div>
+                        <div onclick="showDepositPage('Rocket')" class="branded-option-card bg-white p-4 md:p-6 rounded-xl flex flex-col items-center justify-center cursor-pointer border-2 border-gray-50 hover:border-purple-500 shadow-sm no-select">
+                            <img src="https://i.ibb.co.com/wFZkNM48/rocket-color-logo-mobile-banking-icon-free-png.png" class="w-10 h-12 md:w-14 md:h-16 object-contain mb-2" alt="Rocket">
+                            <span class="text-[11px] md:text-sm font-bold text-gray-600">Rocket</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DEPOSIT INSTRUCTION PAGES -->
+            <section id="deposit-bkash-sec" class="hidden animate-fade-in max-w-3xl mx-auto">
+                <div class="flex items-center gap-2 mb-4 p-1">
+                    <button onclick="appGoBack('addmoney-options')" class="text-gray-600 hover:text-red-500 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200">
+                        <i class="fas fa-arrow-left text-lg"></i>
+                    </button>
+                    <div class="method-header mb-0"><img src="https://i.ibb.co.com/9kCCTNsx/1656227518bkash-logo-png.png" class="method-icon w-8 h-8" alt="bKash"><h2 class="text-lg md:text-xl font-bold text-gray-800">bKash এ টাকা যোগ করুন</h2></div>
+                </div>
+                <div class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="amount-box text-xl md:text-2xl py-3" id="bkash-amount-display">৳ 0</div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">1</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">*247# ডায়াল করুন অথবা bKash অ্যাপে যান।</p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">2</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">"Send Money" -এ ক্লিক করুন।</p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">3</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">প্রাপকের নম্বর হিসেবে এই নম্বরটি লিখুনঃ</p><div class="flex items-center mt-2 bg-gray-50 p-3 rounded-xl border border-gray-200"><span class="font-mono font-bold text-base md:text-xl text-gray-800 flex-1" id="bkash-number">01719210307</span><button onclick="copyText(document.getElementById('bkash-number').innerText)" class="copy-btn no-select px-3 py-1.5 text-[10px] md:text-sm"><i class="far fa-copy mr-1"></i> Copy</button></div></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">4</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">টাকার পরিমাণঃ <span class="font-bold text-red-600 text-base md:text-lg" id="bkash-amount">0</span></p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">5</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">সবকিছু ঠিক থাকলে পিন দিয়ে সেন্ড করুন।</p></div></div>
+                    <p class="text-center text-gray-600 font-medium mt-6 mb-2 bg-blue-50 py-2.5 rounded-lg border border-blue-100 text-[12px] md:text-sm">Transaction ID দিন এবং VERIFY বাটনে ক্লিক করুন।</p>
+                    <input type="text" id="bkash-trx" placeholder="ট্রানজেকশন আইডি দিন" class="transaction-input text-base md:text-lg py-3 md:py-4">
+                    <button onclick="verifyDeposit('bKash')" class="verify-btn no-select py-3 md:py-4 text-sm md:text-lg">VERIFY DEPOSIT</button>
+                </div>
+            </section>
+
+            <section id="deposit-nagad-sec" class="hidden animate-fade-in max-w-3xl mx-auto">
+                <div class="flex items-center gap-2 mb-4 p-1">
+                    <button onclick="appGoBack('addmoney-options')" class="text-gray-600 hover:text-red-500 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200">
+                        <i class="fas fa-arrow-left text-lg"></i>
+                    </button>
+                    <div class="method-header mb-0"><img src="https://i.ibb.co.com/VcqJTvpn/Nagad-Logo-horizontally-og.png" class="method-icon w-10 h-8" alt="Nagad"><h2 class="text-lg md:text-xl font-bold text-gray-800">Nagad এ টাকা যোগ করুন</h2></div>
+                </div>
+                <div class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="amount-box text-xl md:text-2xl py-3" id="nagad-amount-display">৳ 0</div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">1</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">*167# ডায়াল করুন অথবা Nagad অ্যাপে যান।</p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">2</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">"Send Money" -এ ক্লিক করুন।</p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">3</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">প্রাপক নম্বর হিসেবে এই নম্বরটি লিখুনঃ</p><div class="flex items-center mt-2 bg-gray-50 p-3 rounded-xl border border-gray-200"><span class="font-mono font-bold text-base md:text-xl text-gray-800 flex-1" id="nagad-number">01776937152</span><button onclick="copyText(document.getElementById('nagad-number').innerText)" class="copy-btn no-select px-3 py-1.5 text-[10px] md:text-sm"><i class="far fa-copy mr-1"></i> Copy</button></div></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">4</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">টাকার পরিমাণঃ <span class="font-bold text-red-600 text-base md:text-lg" id="nagad-amount">0</span></p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">5</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">সবকিছু ঠিক থাকলে পিন দিয়ে সেন্ড করুন।</p></div></div>
+                    <p class="text-center text-gray-600 font-medium mt-6 mb-2 bg-blue-50 py-2.5 rounded-lg border border-blue-100 text-[12px] md:text-sm">Transaction ID দিন এবং VERIFY বাটনে ক্লিক করুন।</p>
+                    <input type="text" id="nagad-trx" placeholder="ট্রানজেকশন আইডি দিন" class="transaction-input text-base md:text-lg py-3 md:py-4">
+                    <button onclick="verifyDeposit('Nagad')" class="verify-btn no-select py-3 md:py-4 text-sm md:text-lg">VERIFY DEPOSIT</button>
+                </div>
+            </section>
+
+            <section id="deposit-rocket-sec" class="hidden animate-fade-in max-w-3xl mx-auto">
+                <div class="flex items-center gap-2 mb-4 p-1">
+                    <button onclick="appGoBack('addmoney-options')" class="text-gray-600 hover:text-red-500 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200">
+                        <i class="fas fa-arrow-left text-lg"></i>
+                    </button>
+                    <div class="method-header mb-0"><img src="https://i.ibb.co.com/wFZkNM48/rocket-color-logo-mobile-banking-icon-free-png.png" class="method-icon w-8 h-8" alt="Rocket"><h2 class="text-lg md:text-xl font-bold text-gray-800">Rocket এ টাকা যোগ করুন</h2></div>
+                </div>
+                <div class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="amount-box text-xl md:text-2xl py-3" id="rocket-amount-display">৳ 0</div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">1</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">*322# ডায়াল করুন অথবা Rocket অ্যাপে যান।</p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">2</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">"Send Money" -এ ক্লিক করুন।</p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">3</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">প্রাপক নম্বর হিসেবে এই নম্বরটি লিখুনঃ</p><div class="flex items-center mt-2 bg-gray-50 p-3 rounded-xl border border-gray-200"><span class="font-mono font-bold text-base md:text-xl text-gray-800 flex-1" id="rocket-number">01776937153</span><button onclick="copyText(document.getElementById('rocket-number').innerText)" class="copy-btn no-select px-3 py-1.5 text-[10px] md:text-sm"><i class="far fa-copy mr-1"></i> Copy</button></div></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">4</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">টাকার পরিমাণঃ <span class="font-bold text-red-600 text-base md:text-lg" id="rocket-amount">0</span></p></div></div>
+                    <div class="instruction-step"><div class="step-number w-6 h-6 text-[10px] md:text-sm">5</div><div class="flex-1"><p class="text-[13px] md:text-base text-gray-700">সবকিছু ঠিক থাকলে পিন দিয়ে সেন্ড করুন।</p></div></div>
+                    <p class="text-center text-gray-600 font-medium mt-6 mb-2 bg-blue-50 py-2.5 rounded-lg border border-blue-100 text-[12px] md:text-sm">Transaction ID দিন এবং VERIFY বাটনে ক্লিক করুন।</p>
+                    <input type="text" id="rocket-trx" placeholder="ট্রানজেকশন আইডি দিন" class="transaction-input text-base md:text-lg py-3 md:py-4">
+                    <button onclick="verifyDeposit('Rocket')" class="verify-btn no-select py-3 md:py-4 text-sm md:text-lg">VERIFY DEPOSIT</button>
+                </div>
+            </section>
+
+            <!-- ACCOUNT SECTION -->
+            <section id="account-sec" class="hidden animate-fade-in mt-3 max-w-4xl mx-auto">
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm mb-5 text-center border border-gray-100">
+                    <div class="w-20 h-20 md:w-24 md:h-24 rounded-full mx-auto mb-3 overflow-hidden border-4 border-red-100">
+                        <img id="account-profile-image" src="" class="w-full h-full object-cover hidden" alt="Profile">
+                        <div id="account-profile-placeholder" class="w-full h-full bg-red-50 flex items-center justify-center text-red-500 text-4xl md:text-5xl">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                    </div>
+                    
+                    <h2 id="profile-name" class="font-bold text-xl md:text-2xl text-gray-800">User Name</h2>
+                    <p id="profile-email" class="text-[11px] md:text-sm text-gray-500 mb-6 font-mono">user@email.com</p>
+
+                    <div class="grid grid-cols-3 gap-2.5 md:gap-8">
+                        <div class="bg-red-50 p-3 rounded-2xl border border-red-100 flex flex-col items-center justify-center shadow-sm">
+                            <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-600 mb-1.5">
+                                <i class="fas fa-wallet text-[13px]"></i>
+                            </div>
+                            <p class="text-[10px] md:text-xs text-gray-500 font-bold uppercase tracking-wider mb-0.5">Balance</p>
+                            <p class="text-sm md:text-lg font-black text-red-600">৳ <span id="profile-balance">0</span></p>
+                        </div>
+
+                        <div class="bg-red-50 p-3 rounded-2xl border border-red-100 flex flex-col items-center justify-center shadow-sm">
+                            <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-600 mb-1.5">
+                                <i class="fas fa-shopping-bag text-[13px]"></i>
+                            </div>
+                            <p class="text-[10px] md:text-xs text-gray-500 font-bold uppercase tracking-wider mb-0.5">Orders</p>
+                            <p class="text-sm md:text-lg font-black text-red-600" id="profile-total-orders">0</p>
+                        </div>
+
+                        <div class="bg-red-50 p-3 rounded-2xl border border-red-100 flex flex-col items-center justify-center shadow-sm">
+                            <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-600 mb-1.5">
+                                <i class="fas fa-coins text-[13px]"></i>
+                            </div>
+                            <p class="text-[10px] md:text-xs text-gray-500 font-bold uppercase tracking-wider mb-0.5">Spent</p>
+                            <p class="text-sm md:text-lg font-black text-red-600">৳ <span id="profile-total-spent">0</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100">
+                    <button onclick="showSec('history')" class="w-full flex items-center justify-between p-4 md:p-6 border-b border-gray-100 hover:bg-gray-50 transition no-select">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-red-50 flex items-center justify-center text-red-500 text-sm md:text-lg"><i class="fas fa-history"></i></div>
+                            <span class="text-[13px] md:text-base font-semibold text-gray-700">Transaction History</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-300 text-[11px] md:text-sm"></i>
+                    </button>
+                    
+                    <button onclick="showSec('addmoney')" class="w-full flex items-center justify-between p-4 md:p-6 border-b border-gray-100 hover:bg-gray-50 transition no-select">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-red-50 flex items-center justify-center text-red-500 text-sm md:text-lg"><i class="fas fa-plus-circle"></i></div>
+                            <span class="text-[13px] md:text-base font-semibold text-gray-700">Add Money</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-300 text-[11px] md:text-sm"></i>
+                    </button>
+
+                    <button onclick="handleLogout()" class="w-full flex items-center justify-between p-4 md:p-6 hover:bg-red-50 text-red-500 transition group no-select">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-red-50 flex items-center justify-center group-hover:bg-red-200 transition text-sm md:text-lg"><i class="fas fa-sign-out-alt"></i></div>
+                            <span class="text-[13px] md:text-base font-bold">Log Out</span>
+                        </div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- HISTORY SECTION -->
+            <section id="history-sec" class="hidden animate-fade-in pb-24 mt-2 max-w-4xl mx-auto">
+                <div class="flex items-center gap-2 mb-4 p-1 sticky top-0 bg-[#f8fafc] pt-4 z-10 border-b border-gray-200 pb-3">
+                    <button onclick="goToHome()" class="text-gray-600 hover:text-red-500 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-200">
+                        <i class="fas fa-arrow-left text-lg"></i>
+                    </button>
+                    <h2 class="text-lg md:text-2xl font-bold text-gray-800">Transaction History</h2>
+                </div>
+                
+                <div id="combined-history-list" class="space-y-3 px-1">
+                    <div class="text-center py-10"><i class="fas fa-spinner fa-spin text-red-500 text-2xl"></i> Loading History...</div>
+                </div>
+            </section>
+
+        </main>
+        
+        <!-- App Install Bottom Banner (Floating & Centered) -->
+        <div id="app-install-banner" class="fixed bottom-[65px] md:bottom-[70px] left-1/2 transform -translate-x-1/2 w-[92%] md:w-auto md:min-w-[320px] bg-gray-900 px-4 py-2.5 flex items-center justify-between rounded-2xl z-40 shadow-[0_8px_20px_rgba(0,0,0,0.2)] border border-gray-800 hidden">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-gradient-to-tr from-red-600 to-red-500 rounded-full flex items-center justify-center shadow-inner">
+                    <i class="fab fa-google-play text-white text-sm"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-white font-bold text-[12px] md:text-sm leading-tight">GOAT TOPUP App</span>
+                    <span class="text-gray-400 font-medium text-[9px] md:text-[10px] leading-tight mt-0.5">Fast & Secure Experience</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#" id="top-install-btn" target="_blank" class="bg-red-600 text-white font-bold px-4 py-1.5 rounded-full text-[11px] md:text-xs no-underline hover:bg-red-700 shadow-md no-select transition">Install</a>
+                <button onclick="document.getElementById('app-install-banner').style.display='none'" class="text-gray-400 hover:text-white w-6 h-6 flex items-center justify-center rounded-full hover:bg-gray-800 transition no-select">
+                    <i class="fas fa-times text-[12px]"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="fixed bottom-0 w-full bg-white border-t border-gray-100 py-1.5 px-3 md:px-8 shadow-[0_-5px_20px_rgba(0,0,0,0.05)] z-40">
+            <div class="flex justify-between items-center max-w-2xl mx-auto">
+                <button onclick="goToHome()" class="nav-item flex flex-col items-center text-gray-400 active-tab no-select px-3 py-1 rounded-lg hover:bg-gray-50 transition" id="nav-home">
+                    <i class="fas fa-home text-xl md:text-2xl"></i><span class="text-[9px] md:text-[11px] mt-0.5 font-bold">Home</span>
+                </button>
+                <button onclick="showSec('addmoney')" class="nav-item flex flex-col items-center text-gray-400 no-select px-3 py-1 rounded-lg hover:bg-gray-50 transition" id="nav-addmoney">
+                    <i class="fas fa-plus-circle text-xl md:text-2xl"></i><span class="text-[9px] md:text-[11px] mt-0.5 font-bold">Add Money</span>
+                </button>
+                <button onclick="showSec('history')" class="nav-item flex flex-col items-center text-gray-400 no-select px-3 py-1 rounded-lg hover:bg-gray-50 transition" id="nav-history">
+                    <i class="fas fa-history text-xl md:text-2xl"></i><span class="text-[9px] md:text-[11px] mt-0.5 font-bold">History</span>
+                </button>
+                <button onclick="showSec('account')" class="nav-item flex flex-col items-center text-gray-400 no-select px-3 py-1 rounded-lg hover:bg-gray-50 transition" id="nav-account">
+                    <i class="fas fa-user text-xl md:text-2xl"></i><span class="text-[9px] md:text-[11px] mt-0.5 font-bold">Account</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+    
+    <!-- Floating Action Button -->
+    <div id="fab-container" class="fixed bottom-[135px] md:bottom-[140px] right-4 md:right-10 z-50 hidden">
+        <div class="flex items-center gap-2">
+            <div id="fab-help-text" class="bg-red-500 text-white text-[11px] md:text-sm font-semibold px-2 py-1.5 rounded-xl shadow-md transition-opacity duration-300 no-select">
+                Help ?
+            </div>
+            
+            <div class="relative flex flex-col items-center">
+                <div id="fab-options" class="absolute bottom-14 space-y-2 transition-all duration-300 ease-out transform translate-y-4 opacity-0 pointer-events-none">
+                     <a id="link-whatsapp" href="#" target="_blank" class="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-white rounded-full shadow-lg hover:bg-gray-100 no-underline">
+                        <i class="fab fa-whatsapp text-xl md:text-2xl text-[#25D366]"></i>
+                    </a>
+                     <a id="link-telegram" href="#" target="_blank" class="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-white rounded-full shadow-lg hover:bg-gray-100 no-underline">
+                        <i class="fab fa-telegram-plane text-xl md:text-2xl text-[#0088cc]"></i>
+                    </a>
+                </div>
+                <button id="fab-toggler" onclick="toggleFabMenu()" class="relative w-12 h-12 md:w-14 md:h-14 bg-red-600 rounded-full flex items-center justify-center text-white text-xl md:text-2xl shadow-xl transition-all duration-300 ease-in-out hover:bg-red-700 focus:outline-none no-select">
+                    <i id="fab-icon-open" class="fas fa-phone-alt transition-all duration-300 transform"></i>
+                    <i id="fab-icon-close" class="fas fa-times absolute transition-all duration-300 transform scale-0 opacity-0 -rotate-180"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // App vs Browser detection for Google Login
+    function checkAndHideGoogleLogin() {
+        const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+        // Check for Android WebView (usually has 'wv') and iOS WebView (doesn't have 'Safari')
+        const isWebView = /wv/.test(userAgent) || 
+                          (/Android/.test(userAgent) && /Version\//.test(userAgent)) || 
+                          (/iPhone|iPod|iPad/.test(userAgent) && !/Safari/.test(userAgent));
+        
+        if (isWebView) {
+            const googleDivider = document.getElementById('google-divider');
+            const googleWrap = document.getElementById('google-login-wrap');
+            if (googleDivider) googleDivider.style.display = 'none';
+            if (googleWrap) googleWrap.style.display = 'none';
+        }
+    }
+    // Call the function instantly to check device type
+    checkAndHideGoogleLogin();
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB9sQ86EpaZNVxscCLZR3IttZj4Ns4-fro",
+      authDomain: "goat-topup.firebaseapp.com",
+      databaseURL: "https://goat-topup-default-rtdb.firebaseio.com",
+      projectId: "goat-topup",
+      storageBucket: "goat-topup.firebasestorage.app",
+      messagingSenderId: "547277616474",
+      appId: "1:547277616474:web:09aa7c6186289be50f2f63"
+    };
+
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+    const googleProvider = new firebase.auth.GoogleAuthProvider();
+
+    let currentUser = null;
+    let userBalance = 0;
+    let selectedProduct = null;
+    let selectedGameId = null;
+    let selectedGameName = "";
+    let selectedGameType = 'uid';
+    let gamesData = {};
+    let selectedPaymentMethod = 'wallet';
+    let selectedInstantMethod = null;
+    let depositAmount = 0;
+    let currentPlayerId = "";
+    
+    let currentSlideIndex = 0;
+    let bannerImages =[];
+    let slideInterval = null;
+    let swipeStartPos = 0;
+    let isSwiping = false;
+
+    let currentActiveSection = 'home';
+    let historyStack = ['home'];
+
+    // Loading State Tracker
+    let dataLoadedFlags = { settings: false, games: false, banners: false, payment: false };
+    let popupShown = false;
+    
+    function checkHideLoading() {
+        if (dataLoadedFlags.settings && dataLoadedFlags.games && dataLoadedFlags.banners && dataLoadedFlags.payment) {
+            setTimeout(() => {
+                const loader = document.getElementById('loading-screen');
+                if(!loader.classList.contains('hidden')) {
+                    loader.classList.add('hidden');
+                    document.getElementById('fab-container').classList.remove('hidden');
+                    document.getElementById('app-install-banner').classList.remove('hidden');
+                }
+            }, 500); 
+        }
+    }
+
+    // Fail-Safe: Force hide loader after 4 seconds regardless of database status
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const loader = document.getElementById('loading-screen');
+            if(!loader.classList.contains('hidden')) {
+                loader.classList.add('hidden');
+                document.getElementById('fab-container').classList.remove('hidden');
+                document.getElementById('app-install-banner').classList.remove('hidden');
+            }
+        }, 4000);
+        clearHistoryAndGoHome();
+    });
+
+    function copyText(text) {
+        if (!text) return;
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.top = "0";
+        textArea.style.left = "0";
+        textArea.style.position = "fixed";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+            document.execCommand('copy');
+            Swal.fire({ icon: 'success', title: 'Copied!', text: text + ' copied to clipboard', toast: true, position: 'top-end', showConfirmButton: false, timer: 2000 });
+        } catch (err) {
+            console.error('Copy failed', err);
+        }
+        document.body.removeChild(textArea);
+    }
+
+    function getYoutubeEmbedUrl(url) {
+        if (!url) return '';
+        let videoId = '';
+        if (url.includes('youtu.be/')) {
+            videoId = url.split('youtu.be/')[1].split('?')[0];
+        } else if (url.includes('youtube.com/watch')) {
+            videoId = new URLSearchParams(url.split('?')[1]).get('v');
+        } else if (url.includes('youtube.com/embed/')) {
+            return url;
+        }
+        return videoId ? `https://www.youtube.com/embed/${videoId}` : '';
+    }
+
+    function goToHome() {
+        if (currentActiveSection === 'home') return;
+        showSec('home', false);
+        window.history.replaceState({ section: 'home' }, '', window.location.pathname);
+        historyStack = ['home'];
+    }
+
+    function clearHistoryAndGoHome() {
+        goToHome();
+    }
+
+    function exitApp() {
+        if (window.history.length > 1) {
+            window.history.go(-(window.history.length - 1));
+            setTimeout(() => { window.close(); }, 100);
+        } else {
+            window.close();
+        }
+    }
+
+    function showSec(secId, pushHistory = true) {
+        if (secId !== 'home' && secId !== 'topup') {
+            if (!requireAuth()) return;
+        }
+        
+        document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active-tab'));
+        
+        const targetSec = document.getElementById(secId + '-sec');
+        if (targetSec) targetSec.classList.remove('hidden');
+        
+        const navBtn = document.getElementById('nav-' + secId);
+        if(navBtn) navBtn.classList.add('active-tab');
+        
+        if(secId === 'history' && currentUser) loadCombinedHistory();
+        window.scrollTo(0, 0);
+        
+        if (pushHistory) {
+            if (secId === 'home') {
+                window.history.replaceState({ section: 'home' }, '', window.location.pathname);
+                historyStack = ['home'];
+            } else {
+                window.history.pushState({ section: secId }, '', '#' + secId);
+                historyStack.push(secId);
+            }
+        }
+        currentActiveSection = secId;
+    }
+
+    function appGoBack(fallbackSec) {
+        if (currentActiveSection === 'home') {
+            exitApp();
+            return;
+        }
+        
+        if (currentActiveSection === 'history' || currentActiveSection === 'addmoney' || currentActiveSection === 'account' || currentActiveSection === 'topup') {
+            goToHome();
+            return;
+        }
+        
+        if (window.history.length > 1) {
+            window.history.back();
+        } else {
+            goToHome();
+        }
+    }
+
+    window.addEventListener('popstate', (event) => {
+        document.getElementById('notice-modal').classList.add('hidden');
+
+        // Exit App Fix: If user is on home and presses back, exit immediately
+        if (currentActiveSection === 'home') {
+            exitApp();
+            return;
+        }
+
+        historyStack.pop(); // Remove the top state
+
+        document.getElementById('auth-sec').classList.add('hidden');
+        
+        if (event.state) {
+            if (event.state.modal === 'auth') {
+                document.getElementById('auth-sec').classList.remove('hidden');
+            } else if (event.state.section) {
+                showSec(event.state.section, false);
+            } else {
+                goToHome();
+            }
+        } else {
+            goToHome();
+        }
+    });
+
+    // POPUP MODAL FUNCTION
+    function showNoticeModal(text, imageUrl, linkUrl) {
+        if (popupShown) return; 
+        popupShown = true;
+        
+        document.getElementById('modal-notice-text').innerText = text || "Welcome to GOAT TOPUP ❤️";
+        const imgEl = document.getElementById('modal-notice-img');
+        const imgWrapper = document.getElementById('modal-img-wrapper');
+        const linkEl = document.getElementById('modal-telegram-link');
+        
+        if(linkUrl) {
+            linkEl.href = linkUrl;
+            linkEl.style.display = 'flex';
+        } else {
+            linkEl.style.display = 'none';
+        }
+        
+        const displayModal = () => {
+            document.getElementById('notice-modal').classList.remove('hidden');
+        };
+
+        if(imageUrl) {
+            imgWrapper.style.display = 'block';
+            imgEl.onload = () => displayModal();
+            imgEl.onerror = () => displayModal(); 
+            imgEl.src = imageUrl;
+        } else {
+            imgWrapper.style.display = 'none';
+            displayModal();
+        }
+    }
+    
+    function closeNoticeModal() {
+        document.getElementById('notice-modal').classList.add('hidden');
+    }
+    
+    function closeNoticeBar() {
+        document.getElementById('notice-section-bar').classList.add('hidden');
+    }
+
+    function requireAuth(action) {
+        if (!currentUser) {
+            Swal.fire({
+                title: 'Login Required',
+                text: 'Please login to continue',
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonText: 'Login',
+                cancelButtonText: 'Cancel',
+                confirmButtonColor: '#dc2626'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    showAuthModal('login');
+                }
+            });
+            return false;
+        }
+        return true;
+    }
+
+    function updateBuyButtonState() {
+        const buyBtn = document.getElementById('buy-now-btn');
+        const loginMessage = document.getElementById('login-required-message');
+        if (!currentUser) {
+            if(buyBtn) {
+                buyBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                buyBtn.disabled = true;
+            }
+            if(loginMessage) loginMessage.classList.remove('hidden');
+        } else {
+            if(buyBtn) {
+                buyBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                buyBtn.disabled = false;
+            }
+            if(loginMessage) loginMessage.classList.add('hidden');
+        }
+    }
+
+    auth.onAuthStateChanged((user) => {
+        if (user) {
+            currentUser = user;
+            document.getElementById('auth-sec').classList.add('hidden');
+            document.getElementById('app-content').classList.remove('hidden');
+            document.getElementById('wallet-icon-container').classList.remove('hidden');
+            loadUserData(user.uid);
+            calculateUserStats(user.uid);
+            updateProfileIcon(user);
+            if (window.history.state && window.history.state.modal === 'auth') window.history.back();
+            goToHome();
+        } else {
+            currentUser = null;
+            document.getElementById('auth-sec').classList.add('hidden');
+            document.getElementById('app-content').classList.remove('hidden');
+            document.getElementById('wallet-icon-container').classList.add('hidden');
+            document.getElementById('auth-buttons').classList.remove('hidden');
+            document.getElementById('profile-icon-container').classList.add('hidden');
+            goToHome();
+        }
+        updateBuyButtonState();
+        loadAppContent(); 
+    });
+
+    function updateProfileIcon(user) {
+        const authButtons = document.getElementById('auth-buttons');
+        const profileContainer = document.getElementById('profile-icon-container');
+        const profileImage = document.getElementById('profile-image');
+        const profilePlaceholder = document.getElementById('profile-placeholder');
+        const accountProfileImage = document.getElementById('account-profile-image');
+        const accountProfilePlaceholder = document.getElementById('account-profile-placeholder');
+
+        if (user) {
+            authButtons.classList.add('hidden');
+            profileContainer.classList.remove('hidden');
+            if (user.photoURL) {
+                profileImage.src = user.photoURL;
+                profileImage.classList.remove('hidden');
+                profilePlaceholder.classList.add('hidden');
+                accountProfileImage.src = user.photoURL;
+                accountProfileImage.classList.remove('hidden');
+                accountProfilePlaceholder.classList.add('hidden');
+            } else {
+                profileImage.classList.add('hidden');
+                profilePlaceholder.classList.remove('hidden');
+                accountProfileImage.classList.add('hidden');
+                accountProfilePlaceholder.classList.remove('hidden');
+            }
+        } else {
+            authButtons.classList.remove('hidden');
+            profileContainer.classList.add('hidden');
+        }
+    }
+
+    function showAuthModal(type) {
+        document.getElementById('auth-sec').classList.remove('hidden');
+        toggleAuth(type);
+        window.history.pushState({ modal: 'auth' }, '', '#auth');
+        historyStack.push('auth');
+    }
+
+    function handleGoogleSignIn() {
+        auth.signInWithPopup(googleProvider)
+            .then(async (result) => {
+                const user = result.user;
+                const userRef = db.collection('users').doc(user.uid);
+                const doc = await userRef.get();
+                if (!doc.exists) {
+                    await userRef.set({ name: user.displayName || 'Google User', email: user.email, photoURL: user.photoURL || null, balance: 0, alreadyPurchasedZeroPackages:[], createdAt: new Date() });
+                } else {
+                    await userRef.update({ name: user.displayName || doc.data().name, email: user.email, photoURL: user.photoURL || doc.data().photoURL });
+                }
+                updateProfileIcon(user);
+            })
+            .catch((error) => Swal.fire('Google Sign-In Failed', error.message, 'error'));
+    }
+
+    function toggleAuth(view) {
+        if(view === 'login') {
+            document.getElementById('login-form').classList.remove('hidden');
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('btn-login-view').classList.add('bg-white', 'shadow', 'text-red-600');
+            document.getElementById('btn-reg-view').classList.remove('bg-white', 'shadow', 'text-red-600');
+        } else {
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-form').classList.remove('hidden');
+            document.getElementById('btn-reg-view').classList.add('bg-white', 'shadow', 'text-red-600');
+            document.getElementById('btn-login-view').classList.remove('bg-white', 'shadow', 'text-red-600');
+        }
+    }
+
+    function handleRegister() {
+        const name = document.getElementById('reg-name').value;
+        const email = document.getElementById('reg-email').value;
+        const pass = document.getElementById('reg-pass').value;
+        if(!name || !email || !pass) return Swal.fire('Error', 'Please fill all fields', 'error');
+
+        Swal.fire({ title: 'Creating Account...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); }});
+        
+        auth.createUserWithEmailAndPassword(email, pass)
+            .then((cred) => db.collection('users').doc(cred.user.uid).set({ name: name, email: email, balance: 0, alreadyPurchasedZeroPackages:[], createdAt: new Date() }))
+            .then(() => { 
+                updateProfileIcon(auth.currentUser);
+                Swal.close();
+                goToHome();
+            })
+            .catch((err) => {
+                Swal.close();
+                Swal.fire('Error', err.message, 'error');
+            });
+    }
+
+    function handleLogin() {
+        const email = document.getElementById('login-email').value;
+        const pass = document.getElementById('login-pass').value;
+        if(!email || !pass) return;
+        
+        Swal.fire({ title: 'Logging in...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); }});
+        
+        auth.signInWithEmailAndPassword(email, pass)
+            .then(() => { 
+                updateProfileIcon(auth.currentUser); 
+                Swal.close(); // Immediate visual close
+                goToHome();
+            })
+            .catch((err) => {
+                Swal.close();
+                Swal.fire('Login Failed', err.message, 'error');
+            });
+    }
+
+    function handleLogout() { 
+        auth.signOut().then(() => { 
+            goToHome();
+            location.reload(); 
+        }); 
+    }
+
+    function loadUserData(uid) {
+        db.collection('users').doc(uid).onSnapshot((doc) => {
+            if (doc.exists) {
+                const data = doc.data();
+                userBalance = data.balance || 0;
+                document.getElementById('header-balance').innerText = userBalance;
+                document.getElementById('profile-name').innerText = data.name || "User";
+                document.getElementById('profile-email').innerText = data.email;
+                document.getElementById('profile-balance').innerText = userBalance;
+                if (data.photoURL) {
+                    document.getElementById('profile-image').src = data.photoURL;
+                    document.getElementById('account-profile-image').src = data.photoURL;
+                }
+            }
+        });
+    }
+
+    function calculateUserStats(uid) {
+        document.getElementById('profile-total-orders').innerText = "...";
+        document.getElementById('profile-total-spent').innerText = "...";
+        db.collection('orders').where('userId', '==', uid).get().then((snapshot) => {
+            let totalOrders = 0;
+            let totalSpent = 0;
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                totalOrders++;
+                const status = data.status ? data.status.toLowerCase() : '';
+                if (status === 'success' || status === 'complete' || status === 'completed') totalSpent += parseInt(data.price || 0);
+            });
+            document.getElementById('profile-total-orders').innerText = totalOrders;
+            document.getElementById('profile-total-spent').innerText = totalSpent;
+        }).catch(err => {
+            document.getElementById('profile-total-orders').innerText = "0";
+            document.getElementById('profile-total-spent').innerText = "0";
+        });
+    }
+
+    function loadAppContent() {
+        db.collection("settings").doc("general").onSnapshot((doc) => {
+            if(doc.exists) {
+                const data = doc.data();
+                
+                if(data.noticeBar || data.notice) {
+                    document.getElementById('notice-text').innerText = data.noticeBar || data.notice || "Welcome to GOAT TOPUP ❤️";
+                    document.getElementById('notice-section-bar').classList.remove('hidden');
+                } else {
+                    document.getElementById('notice-section-bar').classList.add('hidden');
+                }
+                
+                if((data.noticePopup || data.notice) && !popupShown) {
+                    showNoticeModal(data.noticePopup || data.notice, data.popupImage, data.popupLink);
+                }
+                
+                const waNum = data.whatsapp ? String(data.whatsapp).replace(/\s/g, '') : "0";
+                const tgLink = data.telegram || "#";
+                const appLink = data.appLink || "#";
+                const fbLink = data.facebook || "#";
+                const ytLink = data.youtube || "#";
+                const waLink = `https://wa.me/${waNum}`;
+
+                const topInstallBtn = document.getElementById('top-install-btn');
+                if (topInstallBtn) {
+                    topInstallBtn.href = appLink;
+                    topInstallBtn.onclick = (e) => { if(appLink === "#") { e.preventDefault(); Swal.fire('Notice', 'App coming soon!', 'info'); } };
+                }
+
+                document.getElementById('link-whatsapp').href = waLink;
+                document.getElementById('link-telegram').href = tgLink;
+
+                document.getElementById('about-facebook').href = fbLink;
+                document.getElementById('about-youtube').href = ytLink;
+                document.getElementById('about-telegram').href = tgLink;
+                document.getElementById('about-whatsapp').href = waLink;
+                document.getElementById('contact-whatsapp').href = waLink;
+                document.getElementById('contact-telegram').href = tgLink;
+                document.getElementById('contact-facebook').href = fbLink;
+
+                const addMoneyVideoUrl = getYoutubeEmbedUrl(data.addMoneyVideoUrl);
+                const addMoneyContainer = document.getElementById('add-money-video-container');
+                const addMoneyIframe = document.getElementById('add-money-video-iframe');
+                if (addMoneyVideoUrl) {
+                    addMoneyIframe.src = addMoneyVideoUrl;
+                    addMoneyContainer.classList.remove('hidden');
+                } else {
+                    addMoneyContainer.classList.add('hidden');
+                }
+
+                const orderLinkBtn = document.getElementById('how-to-order-link');
+                if(data.howToOrderUrl) {
+                    orderLinkBtn.href = data.howToOrderUrl;
+                    orderLinkBtn.classList.remove('hidden');
+                } else {
+                    orderLinkBtn.classList.add('hidden');
+                }
+            }
+            dataLoadedFlags.settings = true;
+            checkHideLoading();
+        }, (error) => {
+            console.error("Settings Load Error:", error);
+            dataLoadedFlags.settings = true; checkHideLoading();
+        });
+
+        loadGamesAndCategories();
+        loadBanners();
+        loadRecentOrdersGlobal(); 
+    }
+
+    async function loadGamesAndCategories() {
+        const listContainer = document.getElementById('services-list');
+        try {
+            const[categoriesSnap, servicesSnap] = await Promise.all([
+                db.collection("categories").orderBy("slot").get(),
+                db.collection("services").get()
+            ]);
+
+            if (servicesSnap.empty) {
+                listContainer.innerHTML = `<div class="col-span-3 text-center text-gray-400">No Games Found</div>`;
+                dataLoadedFlags.games = true; checkHideLoading();
+                return;
+            }
+
+            const categoriesMap = new Map();
+            categoriesSnap.forEach(doc => { categoriesMap.set(doc.id, { ...doc.data(), games:[] }); });
+            
+            let uncategorizedGames =[];
+            gamesData = {};
+
+            servicesSnap.forEach(doc => {
+                const game = { id: doc.id, ...doc.data() };
+                gamesData[doc.id] = game;
+                if (game.categoryId && categoriesMap.has(game.categoryId)) {
+                    categoriesMap.get(game.categoryId).games.push(game);
+                } else {
+                    uncategorizedGames.push(game);
+                }
+            });
+
+            listContainer.innerHTML = "";
+            categoriesMap.forEach((category) => {
+                if (category.games.length > 0) {
+                    let gamesHTML = '';
+                    category.games.forEach(item => {
+                        gamesHTML += `
+                         <div onclick="openTopUpPage('${item.id}', '${item.name}', '${item.image}')" 
+                              class="bg-white rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] overflow-hidden cursor-pointer transform hover:-translate-y-1 hover:shadow-lg transition-all duration-300 border border-gray-100 border-b-4 border-b-red-600 group">
+                            <div class="w-full aspect-square bg-gray-50 overflow-hidden relative">
+                                <img src="${item.image}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/200'">
+                            </div>
+                            <div class="p-2.5 text-center bg-white border-t border-gray-50">
+                                <p class="text-[10px] md:text-sm font-bold text-gray-700 truncate">${item.name}</p>
+                            </div>
+                        </div>`;
+                    });
+                    listContainer.innerHTML += `
+                    <div class="mb-5">
+                        <h3 class="font-bold text-gray-800 text-base md:text-xl border-l-4 border-red-600 pl-3 mb-3 mx-1">${category.name}</h3>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5 md:gap-4 px-1">
+                            ${gamesHTML}
+                        </div>
+                    </div>`;
+                }
+            });
+            
+             if(uncategorizedGames.length > 0) {
+                let gamesHTML = '';
+                uncategorizedGames.forEach(item => {
+                    gamesHTML += `
+                     <div onclick="openTopUpPage('${item.id}', '${item.name}', '${item.image}')" 
+                          class="bg-white rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.04)] overflow-hidden cursor-pointer transform hover:-translate-y-1 hover:shadow-lg transition-all duration-300 border border-gray-100 border-b-4 border-b-red-600 group">
+                        <div class="w-full aspect-square bg-gray-50 overflow-hidden relative">
+                            <img src="${item.image}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/200'">
+                        </div>
+                        <div class="p-2.5 text-center bg-white border-t border-gray-50">
+                            <p class="text-[10px] md:text-sm font-bold text-gray-700 truncate">${item.name}</p>
+                        </div>
+                    </div>`;
+                });
+                listContainer.innerHTML += `
+                <div class="mb-5">
+                    <h3 class="font-bold text-gray-500 text-base md:text-xl border-l-4 border-gray-400 pl-3 mb-3 mx-1">Others</h3>
+                    <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5 md:gap-4 px-1">
+                        ${gamesHTML}
+                    </div>
+                </div>`;
+            }
+
+            db.collection("services").onSnapshot((snap) => {
+                snap.forEach(d => gamesData[d.id] = { id: d.id, ...d.data() });
+            });
+
+        } catch (error) {
+            console.error("Failed to load games and categories:", error);
+            listContainer.innerHTML = `<div class="text-center text-red-500">Failed to load games. Please try again later.</div>`;
+        }
+        dataLoadedFlags.games = true; checkHideLoading();
+    }
+
+    function openTopUpPage(gameId, gameName, gameImg) {
+        selectedGameId = gameId;
+        selectedGameName = gameName;
+        selectedProduct = null;
+        selectedGameType = gamesData[gameId].type || 'uid'; 
+        selectedPaymentMethod = 'wallet';
+        currentPlayerId = "";
+
+        document.getElementById('total-price').innerText = "0";
+        document.getElementById('game-player-id').value = "";
+        document.getElementById('topup-game-title').innerText = gameName;
+        document.getElementById('topup-sub-title').innerText = gameName + " ";
+        document.getElementById('topup-game-img').src = gameImg;
+
+        document.getElementById('wallet-pay-card').classList.add('selected');
+        document.getElementById('instant-pay-card').classList.remove('selected');
+
+        const playerSection = document.getElementById('player-id-section');
+        playerSection.classList.toggle('hidden', selectedGameType === 'code');
+        
+        if (selectedGameType === 'code') {
+            document.getElementById('topup-sub-title').innerText += "(Instant Voucher)";
+        } else {
+            document.getElementById('topup-sub-title').innerText += "(Player ID)";
+        }
+
+        const rulesBox = document.getElementById('game-rules-box');
+        const rulesText = document.getElementById('game-rules-text');
+        if(gamesData[gameId] && gamesData[gameId].rules) {
+            rulesText.innerText = gamesData[gameId].rules;
+            rulesBox.classList.remove('hidden');
+        } else {
+            rulesBox.classList.add('hidden');
+        }
+
+        showSec('topup');
+        
+        const grid = document.getElementById('products-grid');
+        const loader = document.getElementById('product-loader');
+        grid.innerHTML = "";
+        loader.classList.remove('hidden');
+
+        db.collection('services').doc(gameId).collection('products').orderBy('price', 'asc').get()
+            .then((snapshot) => {
+                loader.classList.add('hidden');
+                if(snapshot.empty) {
+                    grid.innerHTML = `<div class="col-span-full text-center text-gray-400 py-4">No packages available</div>`;
+                    return;
+                }
+                snapshot.forEach(doc => {
+                    const prod = doc.data();
+                    const stockCount = prod.stockCount;
+                    const isOutOfStock = stockCount !== undefined && stockCount <= 0;
+                    
+                    const card = document.createElement('div');
+                    card.className = "product-card no-select" + (isOutOfStock ? " opacity-50" : "");
+                    
+                    if (isOutOfStock) {
+                        card.innerHTML = `
+                            <div class="flex items-center">
+                                <i class="fas fa-times-circle text-red-500 text-xs md:text-base mr-1.5"></i>
+                                <span class="text-[10px] md:text-sm font-bold text-gray-400">${prod.name}</span>
+                            </div>
+                            <span class="text-red-500 font-bold text-[11px] md:text-base">Out of Stock</span>`;
+                    } else {
+                        card.onclick = () => selectProduct(card, prod.name, prod.price, doc.id);
+                        card.innerHTML = `
+                            <div class="flex items-center">
+                                <div class="product-bullet"></div>
+                                <span class="text-[10px] md:text-sm font-bold text-gray-600">${prod.name}</span>
+                            </div>
+                            <span class="text-red-600 font-bold text-[11px] md:text-base">৳${prod.price}</span>`;
+                    }
+                    grid.appendChild(card);
+                });
+            });
+    }
+
+    function selectProduct(element, name, price, id) {
+        document.querySelectorAll('.product-card').forEach(el => el.classList.remove('selected'));
+        element.classList.add('selected');
+        selectedProduct = { id: id, name: name, price: parseInt(price) };
+        document.getElementById('total-price').innerText = selectedProduct.price;
+    }
+
+    function selectPaymentMethod(method) {
+        selectedPaymentMethod = method;
+        if(method === 'wallet') {
+            document.getElementById('wallet-pay-card').classList.add('selected');
+            document.getElementById('instant-pay-card').classList.remove('selected');
+        } else {
+            document.getElementById('instant-pay-card').classList.add('selected');
+            document.getElementById('wallet-pay-card').classList.remove('selected');
+        }
+    }
+
+    async function checkZeroPackageAvailability(userId, productId, productPrice) {
+        if (productPrice > 0) return true;
+        try {
+            const userDoc = await db.collection('users').doc(userId).get();
+            if (!userDoc.exists) return false;
+            const userData = userDoc.data();
+            const purchasedPackages = userData.alreadyPurchasedZeroPackages ||[];
+            if (purchasedPackages.includes(productId)) {
+                Swal.fire({ icon: 'warning', title: 'Already Purchased', text: 'You have already claimed this free package. It can only be purchased once.', confirmButtonColor: '#dc2626' });
+                return false;
+            }
+            return true;
+        } catch (error) {
+            Swal.fire('Error', 'Could not verify package availability. Please try again.', 'error');
+            return false;
+        }
+    }
+
+    async function checkProductStock(gameId, productId, productPrice) {
+        if (productPrice === 0) return true;
+        try {
+            const productRef = db.collection('services').doc(gameId).collection('products').doc(productId);
+            const productDoc = await productRef.get();
+            if (!productDoc.exists) return false;
+            const productData = productDoc.data();
+            const stockCount = productData.stockCount;
+            if (stockCount === undefined) return true;
+            if (stockCount <= 0) {
+                Swal.fire({ icon: 'warning', title: 'Out of Stock', text: 'This package is currently out of stock. Please choose another package.', confirmButtonColor: '#dc2626' });
+                return false;
+            }
+            return true;
+        } catch (error) { return false; }
+    }
+
+    async function processOrder() {
+        if (!requireAuth()) return;
+        if(!selectedProduct) return Swal.fire({ icon: 'warning', title: 'Select Pack', text: 'Please select a recharge package!', confirmButtonColor: '#dc2626' });
+
+        const hasStock = await checkProductStock(selectedGameId, selectedProduct.id, selectedProduct.price);
+        if (!hasStock) return;
+
+        const isAllowed = await checkZeroPackageAvailability(currentUser.uid, selectedProduct.id, selectedProduct.price);
+        if (!isAllowed) return;
+
+        if(selectedPaymentMethod === 'wallet') {
+            if(userBalance < selectedProduct.price) {
+                return Swal.fire({ icon: 'error', title: 'Low Balance', text: 'Please Add Money first.', showConfirmButton: true, confirmButtonText: 'Add Money', confirmButtonColor: '#dc2626' }).then((result) => { if(result.isConfirmed) showSec('addmoney'); });
+            }
+            Swal.fire({ title: 'Confirm Purchase?', html: `Item: ${selectedProduct.name}<br>Price: ৳${selectedProduct.price}<br>Payment: Wallet Balance`, icon: 'question', showCancelButton: true, confirmButtonColor: '#dc2626', confirmButtonText: 'Yes, Buy Now' }).then((result) => { 
+                if (result.isConfirmed) { 
+                    Swal.fire({ title: 'Processing Order...', text: 'Please wait', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+                    processWalletOrder(); 
+                } 
+            });
+        } else {
+            let playerId = "N/A";
+            if(selectedGameType === 'uid') {
+                playerId = document.getElementById('game-player-id').value.trim();
+                if(!playerId) return Swal.fire({ icon: 'warning', title: 'Missing ID', text: 'Please enter Player ID!', confirmButtonColor: '#dc2626' });
+            }
+            currentPlayerId = playerId;
+            const amount = selectedProduct.price;
+            document.getElementById('instant-bkash-amount-display').innerText = '৳ ' + amount;
+            document.getElementById('instant-bkash-amount').innerText = amount;
+            document.getElementById('instant-nagad-amount-display').innerText = '৳ ' + amount;
+            document.getElementById('instant-nagad-amount').innerText = amount;
+            document.getElementById('instant-rocket-amount-display').innerText = '৳ ' + amount;
+            document.getElementById('instant-rocket-amount').innerText = amount;
+            showSec('instant-pay-options');
+        }
+    }
+
+    async function processWalletOrder() {
+        let playerId = "N/A";
+        if(selectedGameType === 'uid') playerId = document.getElementById('game-player-id').value.trim();
+        const newBalance = userBalance - selectedProduct.price;
+        const productRef = db.collection('services').doc(selectedGameId).collection('products').doc(selectedProduct.id);
+        const userRef = db.collection('users').doc(currentUser.uid);
+        
+        db.runTransaction(async (transaction) => {
+            const productDoc = await transaction.get(productRef);
+            if (!productDoc.exists) throw new Error('Product not found');
+            const productData = productDoc.data();
+            const currentStock = productData.stockCount;
+            if (currentStock !== undefined) {
+                if (currentStock <= 0) throw new Error('Product is out of stock');
+                transaction.update(productRef, { stockCount: currentStock - 1 });
+            }
+            if (selectedProduct.price > 0) transaction.update(userRef, { balance: newBalance });
+            const orderRef = db.collection('orders').doc();
+            transaction.set(orderRef, { userId: currentUser.uid, userName: currentUser.email, userPhoto: currentUser.photoURL || null, gameName: selectedGameName, gameId: selectedGameId, playerId: playerId, productName: selectedProduct.name, price: selectedProduct.price, type: selectedGameType, paymentMethod: 'wallet', status: 'pending', date: new Date() });
+            return orderRef;
+        }).then(async (orderRef) => {
+            if (selectedProduct.price === 0) await db.collection('users').doc(currentUser.uid).update({ alreadyPurchasedZeroPackages: firebase.firestore.FieldValue.arrayUnion(selectedProduct.id) });
+            
+            Swal.close(); // Close instantly
+            Swal.fire({
+                icon: 'success',
+                title: 'Order Successful!',
+                text: 'Your order has been placed successfully.',
+                confirmButtonColor: '#dc2626',
+                confirmButtonText: 'View History'
+            }).then(() => {
+                showSec('history', false);
+            });
+            
+        }).catch(err => {
+            Swal.close();
+            Swal.fire('Error', err.message || 'Failed to process order', 'error');
+        });
+    }
+
+    function selectInstantMethod(method) {
+        selectedInstantMethod = method;
+        showSec('instant-payment-' + method.toLowerCase());
+    }
+
+    async function verifyInstantPayment(method) {
+        let trxId = '';
+        if(method === 'bKash') trxId = document.getElementById('instant-bkash-trx').value.trim();
+        else if(method === 'Nagad') trxId = document.getElementById('instant-nagad-trx').value.trim();
+        else if(method === 'Rocket') trxId = document.getElementById('rocket-trx').value.trim();
+        if(!trxId) return Swal.fire('Error', 'Please enter Transaction ID', 'warning');
+
+        Swal.fire({ title: 'Confirm Order', text: 'Are you sure you want to place this order?', icon: 'question', showCancelButton: true, confirmButtonColor: '#dc2626', confirmButtonText: 'Yes, Place Order' }).then(async (result) => {
+            if(result.isConfirmed) {
+                Swal.fire({ title: 'Processing Order...', text: 'Please wait', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+                try {
+                    const hasStock = await checkProductStock(selectedGameId, selectedProduct.id, selectedProduct.price);
+                    if (!hasStock) { Swal.close(); return; }
+                    
+                    const productRef = db.collection('services').doc(selectedGameId).collection('products').doc(selectedProduct.id);
+                    const pDoc = await productRef.get();
+                    if (pDoc.exists && pDoc.data().stockCount !== undefined && pDoc.data().stockCount > 0) await productRef.update({ stockCount: firebase.firestore.FieldValue.increment(-1) });
+                    
+                    await db.collection('orders').add({ userId: currentUser.uid, userName: currentUser.email, userPhoto: currentUser.photoURL || null, gameName: selectedGameName, gameId: selectedGameId, playerId: currentPlayerId, productName: selectedProduct.name, price: selectedProduct.price, type: selectedGameType, paymentMethod: 'instant', instantMethod: method, trxId: trxId, status: 'payment_pending', date: new Date() });
+
+                    if (selectedProduct.price === 0) {
+                        const userRef = db.collection('users').doc(currentUser.uid);
+                        await userRef.update({ alreadyPurchasedZeroPackages: firebase.firestore.FieldValue.arrayUnion(selectedProduct.id) });
+                    }
+                    
+                    Swal.close(); // Close instantly
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Order Placed!',
+                        text: 'Order placed successfully! Please wait for admin approval.',
+                        confirmButtonColor: '#dc2626',
+                        confirmButtonText: 'View History'
+                    }).then(() => {
+                        if(method === 'bKash') document.getElementById('instant-bkash-trx').value = '';
+                        else if(method === 'Nagad') document.getElementById('instant-nagad-trx').value = '';
+                        else if(method === 'Rocket') document.getElementById('rocket-trx').value = '';
+                        
+                        showSec('history', false);
+                    });
+                    
+                } catch (err) { 
+                    Swal.close();
+                    Swal.fire('Error', err.message, 'error'); 
+                }
+            }
+        });
+    }
+
+    // BANNER SLIDER WITH SWIPE FUNCTIONALITY
+    function loadBanners() {
+        db.collection("banners").onSnapshot((snapshot) => {
+            const wrapper = document.getElementById('slider-wrapper');
+            bannerImages =[];
+            snapshot.forEach((doc) => { 
+                if(doc.data().image) bannerImages.push({ url: doc.data().image, link: doc.data().link || '#' });
+            });
+            if(bannerImages.length > 0) {
+                let slidesHTML = "";
+                bannerImages.forEach(banner => {
+                    // Added pointer-events-none and draggable=false to image to prevent browser from handling drag
+                    slidesHTML += `<a href="${banner.link}" target="_blank" class="w-full h-full flex-shrink-0 block select-none pointer-events-auto" draggable="false"><img src="${banner.url}" class="w-full h-full object-cover select-none pointer-events-none" draggable="false"></a>`;
+                });
+                wrapper.innerHTML = slidesHTML;
+                resetSlider();
+                startAutoSlide();
+                setupSwipe(); // Initialize Swipe Events
+            }
+            dataLoadedFlags.banners = true; checkHideLoading();
+        }, (error) => {
+            console.error("Banners Load Error:", error);
+            dataLoadedFlags.banners = true; checkHideLoading();
+        });
+    }
+
+    function startAutoSlide() {
+        if (slideInterval) clearInterval(slideInterval);
+        if (bannerImages.length > 1) slideInterval = setInterval(() => { nextSlide(); }, 4000);
+    }
+    
+    function resetSlider() { currentSlideIndex = 0; updateSlider(); }
+    
+    function nextSlide() { 
+        if(bannerImages.length > 0) { 
+            currentSlideIndex = (currentSlideIndex + 1) % bannerImages.length; 
+            updateSlider(); 
+            startAutoSlide(); 
+        } 
+    }
+    
+    function prevSlide() {
+        if(bannerImages.length > 0) {
+            currentSlideIndex = (currentSlideIndex - 1 + bannerImages.length) % bannerImages.length;
+            updateSlider();
+            startAutoSlide();
+        }
+    }
+    
+    function updateSlider() { 
+        const wrapper = document.getElementById('slider-wrapper'); 
+        if(wrapper && bannerImages.length > 0) {
+            wrapper.style.transform = `translateX(-${currentSlideIndex * 100}%)`; 
+        }
+        renderSliderDots();
+    }
+    
+    function renderSliderDots() {
+        const dotsContainer = document.getElementById('slider-dots');
+        if (!dotsContainer || bannerImages.length <= 1) {
+            if(dotsContainer) dotsContainer.innerHTML = '';
+            return;
+        }
+        let dotsHTML = '';
+        for (let i = 0; i < bannerImages.length; i++) {
+            if (i === currentSlideIndex) {
+                dotsHTML += `<div class="w-6 h-1.5 rounded bg-gray-800 shadow-sm transition-all duration-300"></div>`;
+            } else {
+                dotsHTML += `<div class="w-6 h-1.5 rounded bg-gray-300 shadow-sm transition-all duration-300"></div>`;
+            }
+        }
+        dotsContainer.innerHTML = dotsHTML;
+    }
+
+    // SWIPE LOGIC SETUP
+    function setupSwipe() {
+        const wrapper = document.getElementById('slider-wrapper');
+        if(!wrapper) return;
+        
+        // Mobile Touch Events
+        wrapper.addEventListener('touchstart', (e) => {
+            if(bannerImages.length <= 1) return;
+            isSwiping = true;
+            swipeStartPos = e.touches[0].clientX;
+            clearInterval(slideInterval);
+        }, {passive: true});
+
+        wrapper.addEventListener('touchend', (e) => {
+            if(!isSwiping) return;
+            isSwiping = false;
+            let swipeEndPos = e.changedTouches[0].clientX;
+            handleSwipe(swipeStartPos, swipeEndPos);
+        });
+
+        // Desktop Mouse Events
+        wrapper.addEventListener('mousedown', (e) => {
+            if(bannerImages.length <= 1) return;
+            isSwiping = true;
+            swipeStartPos = e.pageX;
+            clearInterval(slideInterval);
+        });
+
+        wrapper.addEventListener('mouseup', (e) => {
+            if(!isSwiping) return;
+            isSwiping = false;
+            let swipeEndPos = e.pageX;
+            handleSwipe(swipeStartPos, swipeEndPos);
+        });
+
+        wrapper.addEventListener('mouseleave', (e) => {
+            if(isSwiping) {
+                isSwiping = false;
+                let swipeEndPos = e.pageX;
+                handleSwipe(swipeStartPos, swipeEndPos);
+            }
+        });
+    }
+
+    function handleSwipe(start, end) {
+        let diff = end - start;
+        if (Math.abs(diff) > 40) { // If swiped more than 40px
+            if (diff < 0) {
+                nextSlide(); // swiped left
+            } else {
+                prevSlide(); // swiped right
+            }
+        } else {
+            startAutoSlide(); // Resume sliding if it was just a tap or minor drag
+        }
+    }
+
+
+    function proceedToAddMoneyOptions() {
+        if (!requireAuth()) return;
+        const amount = document.getElementById('deposit-custom-amount').value;
+        if (!amount || amount < 10) return Swal.fire('Error', 'Please enter a valid amount (minimum ৳10)', 'warning');
+        depositAmount = parseInt(amount);
+        showSec('addmoney-options');
+    }
+
+    function showDepositPage(method) {
+        if (!requireAuth()) return;
+        if(method === 'bKash') { document.getElementById('bkash-amount-display').innerText = `৳ ${depositAmount}`; document.getElementById('bkash-amount').innerText = depositAmount; } 
+        else if(method === 'Nagad') { document.getElementById('nagad-amount-display').innerText = `৳ ${depositAmount}`; document.getElementById('nagad-amount').innerText = depositAmount; } 
+        else if(method === 'Rocket') { document.getElementById('rocket-amount-display').innerText = `৳ ${depositAmount}`; document.getElementById('rocket-amount').innerText = depositAmount; }
+        showSec('deposit-' + method.toLowerCase());
+    }
+
+    function verifyDeposit(method) {
+        let trxId = '';
+        if(method === 'bKash') trxId = document.getElementById('bkash-trx').value.trim();
+        else if(method === 'Nagad') trxId = document.getElementById('nagad-trx').value.trim();
+        else if(method === 'Rocket') trxId = document.getElementById('rocket-trx').value.trim();
+
+        if(!trxId) return Swal.fire('Error', 'Please enter Transaction ID', 'warning');
+
+        Swal.fire({ title: 'Verifying...', text: 'Please wait', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+
+        db.collection('deposits').where('trxId', '==', trxId).get()
+            .then((snapshot) => {
+                if(!snapshot.empty) { Swal.fire('Error', 'This Transaction ID has already been used', 'error'); return Promise.reject("Duplicate"); }
+                return db.collection('deposits').add({ userId: currentUser.uid, userEmail: currentUser.email, amount: depositAmount, trxId: trxId, method: method, status: 'pending', date: new Date() });
+            })
+            .then(() => {
+                Swal.close();
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Success!',
+                    text: 'Your deposit request has been submitted. Please wait for admin approval.',
+                    confirmButtonText: 'View History',
+                    confirmButtonColor: '#dc2626'
+                }).then(() => {
+                    if(method === 'bKash') document.getElementById('bkash-trx').value = '';
+                    if(method === 'Nagad') document.getElementById('nagad-trx').value = '';
+                    if(method === 'Rocket') document.getElementById('rocket-trx').value = '';
+                    
+                    showSec('history', false);
+                });
+            }).catch(err => { 
+                Swal.close();
+                if(err !== "Duplicate") Swal.fire('Error', err.message, 'error'); 
+            });
+    }
+
+    function loadCombinedHistory() {
+        if (!requireAuth()) return;
+        const list = document.getElementById('combined-history-list');
+        if (!currentUser) return;
+        list.innerHTML = '<div class="text-center py-4"><i class="fas fa-spinner fa-spin text-red-500 text-2xl"></i> Loading History...</div>';
+
+        Promise.all([
+            db.collection('orders').where('userId', '==', currentUser.uid).get(),
+            db.collection('deposits').where('userId', '==', currentUser.uid).get()
+        ]).then(([ordersSnap, depositsSnap]) => {
+            const allTransactions =[];
+            ordersSnap.forEach(doc => { const data = doc.data(); allTransactions.push({ type: 'order', date: data.date ? data.date.toDate() : new Date(), gameName: data.gameName, productName: data.productName, amount: data.price, status: data.status, paymentMethod: data.paymentMethod, instantMethod: data.instantMethod, trxId: data.trxId, playerId: data.playerId }); });
+            depositsSnap.forEach(doc => { const data = doc.data(); allTransactions.push({ type: 'deposit', date: data.date ? data.date.toDate() : new Date(), amount: data.amount, status: data.status, method: data.method, trxId: data.trxId }); });
+            allTransactions.sort((a, b) => b.date - a.date);
+
+            if (allTransactions.length === 0) {
+                list.innerHTML = `<div class="flex flex-col items-center justify-center py-10 text-gray-400"><i class="fas fa-history text-5xl mb-4 opacity-30"></i><p class="text-lg">No transactions found.</p></div>`;
+                return;
+            }
+
+            list.innerHTML = "";
+            allTransactions.forEach(trans => {
+                if (trans.type === 'order') {
+                    let statusColor = "bg-yellow-100 text-yellow-700 border-yellow-200"; let icon = "fa-clock"; let statusText = trans.status || 'pending';
+                    if (statusText === 'success' || statusText === 'completed') { statusColor = "bg-green-100 text-green-700 border-green-200"; icon = "fa-check-circle"; } 
+                    else if (statusText === 'payment_pending') { statusColor = "bg-orange-100 text-orange-700 border-orange-200"; icon = "fa-hourglass-half"; }
+                    let dateStr = trans.date.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+                    let paymentInfo = '';
+                    if(trans.paymentMethod === 'instant' && trans.trxId) paymentInfo = `<p class="text-[10px] md:text-xs text-gray-500 mt-1">Trx: ${trans.trxId} (${trans.instantMethod})</p>`;
+                    list.innerHTML += `
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-3 md:p-5">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="text-[9px] md:text-xs font-bold text-gray-400 tracking-wider">ORDER</span>
+                                    <h4 class="font-bold text-sm md:text-lg text-gray-800 mt-0.5">${trans.gameName || 'Game'}</h4>
+                                    <p class="text-[11px] md:text-base text-gray-600">${trans.productName}</p>
+                                    <p class="text-[10px] md:text-sm text-gray-500 mt-0.5">ID: <span class="font-mono">${trans.playerId || 'N/A'}</span> <i class="fas fa-copy ml-1.5 cursor-pointer text-gray-400 hover:text-red-500 transition" onclick="copyText('${trans.playerId}')"></i></p>
+                                    ${paymentInfo}
+                                </div>
+                                <div class="text-right flex flex-col items-end">
+                                    <p class="text-lg md:text-2xl font-black text-red-600 mb-1.5">৳${trans.amount}</p>
+                                    <span class="${statusColor} border text-[9px] md:text-xs px-2.5 py-1 rounded-full flex items-center gap-1 font-bold uppercase tracking-wider"><i class="fas ${icon}"></i> ${statusText}</span>
+                                </div>
+                            </div>
+                            <p class="text-[9px] md:text-xs text-gray-400 mt-2.5 pt-2.5 border-t border-gray-50">${dateStr}</p>
+                        </div>`;
+                } else {
+                    let statusColor = trans.status === 'approved' ? "bg-green-100 text-green-700 border-green-200" : trans.status === 'rejected' ? "bg-red-100 text-red-700 border-red-200" : "bg-yellow-100 text-yellow-700 border-yellow-200";
+                    let icon = trans.status === 'approved' ? "fa-check-circle" : trans.status === 'rejected' ? "fa-times-circle" : "fa-clock";
+                    let dateStr = trans.date.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+                    list.innerHTML += `
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-3 md:p-5">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="text-[9px] md:text-xs font-bold text-gray-400 tracking-wider">DEPOSIT</span>
+                                    <p class="text-[11px] md:text-base font-bold text-gray-700 mt-0.5">${trans.method || 'Manual'}</p>
+                                    <p class="text-[10px] md:text-sm text-gray-500 mt-0.5 font-mono">Trx: ${trans.trxId || 'N/A'} <i class="fas fa-copy ml-1.5 cursor-pointer text-gray-400 hover:text-red-500 transition" onclick="copyText('${trans.trxId}')"></i></p>
+                                </div>
+                                <div class="text-right flex flex-col items-end">
+                                    <p class="text-lg md:text-2xl font-black text-green-600 mb-1.5">+৳${trans.amount}</p>
+                                    <span class="${statusColor} border text-[9px] md:text-xs px-2.5 py-1 rounded-full flex items-center gap-1 font-bold uppercase tracking-wider"><i class="fas ${icon}"></i> ${trans.status}</span>
+                                </div>
+                            </div>
+                            <p class="text-[9px] md:text-xs text-gray-400 mt-2.5 pt-2.5 border-t border-gray-50">${dateStr}</p>
+                        </div>`;
+                }
+            });
+        }).catch(error => { list.innerHTML = `<div class="text-center text-red-500 py-4 text-[11px] font-bold">Error loading history. Please try again.</div>`; });
+    }
+
+    function loadRecentOrdersGlobal() {
+        const container = document.getElementById('latest-orders-list');
+        db.collection('orders').orderBy('date', 'desc').limit(5)
+          .onSnapshot((snapshot) => {
+              if (snapshot.empty) { container.innerHTML = '<div class="text-center text-gray-400 text-xs md:text-sm py-4">No recent orders</div>'; return; }
+              container.innerHTML = ""; 
+              snapshot.forEach(doc => {
+                  const data = doc.data();
+                  let displayName = "Customer";
+                  if(data.userName) { displayName = data.userName.includes('@') ? data.userName.split('@')[0] : data.userName; }
+                  let statusText = (data.status || 'pending').toLowerCase();
+                  let statusBadgeClass = 'bg-red-500 text-white';
+                  if (['success', 'complete', 'completed'].includes(statusText)) { statusBadgeClass = 'bg-[#198754] text-white'; statusText = 'completed'; } 
+                  else if (['pending', 'processing', 'payment_pending'].includes(statusText)) { statusBadgeClass = 'bg-[#ffc107] text-gray-800'; statusText = 'processing'; }
+                  let avatarHTML = data.userPhoto ? `<img src="${data.userPhoto}" class="w-full h-full object-cover">` : `<i class="fab fa-google text-lg md:text-2xl" style="color: #4285F4;"></i>`;
+                  container.innerHTML += `<div class="bg-white p-3 md:p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between"><div class="flex items-center gap-3 overflow-hidden"><div class="w-10 h-10 md:w-14 md:h-14 min-w-[40px] md:min-w-[48px] bg-white rounded-full overflow-hidden flex items-center justify-center text-white text-base md:text-lg font-sans font-medium shadow-sm border border-gray-200">${avatarHTML}</div><div class="flex flex-col truncate"><span class="text-gray-800 font-bold text-[12px] md:text-base truncate">${displayName}</span><span class="text-gray-500 text-[10px] md:text-sm font-medium truncate mt-0.5">${data.productName} - ৳${data.price}</span></div></div><div class="${statusBadgeClass} px-3 py-1 rounded-full text-[9px] md:text-xs font-bold uppercase tracking-wider shadow-sm whitespace-nowrap ml-2">${statusText}</div></div>`;
+              });
+          }, (error) => { container.innerHTML = `<div class="text-center text-red-500 py-4 text-[10px] md:text-xs font-mono">Could not load recent orders.</div>`; });
+    }
+
+    function toggleFabMenu() {
+        const fabContainer = document.getElementById('fab-container');
+        const helpText = document.getElementById('fab-help-text');
+        fabContainer.classList.toggle('is-open');
+        if (fabContainer.classList.contains('is-open')) helpText.classList.add('opacity-0');
+        else helpText.classList.remove('opacity-0');
+    }
+
+    function loadGlobalSettings() {
+        db.collection("settings").doc("general").onSnapshot((doc) => {
+            if (doc.exists) {
+                const data = doc.data();
+                const logoUrl = data.logoUrl || "https://placehold.co/150x50?text=Logo";
+                const siteName = data.siteName || "GOAT TOPUP";
+                document.getElementById('auth-logo-img').src = logoUrl;
+                document.getElementById('header-logo-img').src = logoUrl;
+                document.getElementById('about-logo-img').src = logoUrl;
+                document.getElementById('about-site-name').innerText = siteName;
+                document.title = siteName;
+            }
+        });
+        db.collection("admin").doc("payment").onSnapshot(doc => {
+            if(doc.exists) {
+                const data = doc.data();
+                document.getElementById('bkash-number').innerText = data.bkash || "01719210307";
+                document.getElementById('nagad-number').innerText = data.nagad || "01776937152";
+                document.getElementById('rocket-number').innerText = data.rocket || "01776937153";
+                document.getElementById('instant-bkash-number').innerText = data.bkash || "01719210307";
+                document.getElementById('instant-nagad-number').innerText = data.nagad || "01776937152";
+                document.getElementById('instant-rocket-number').innerText = data.rocket || "01776937153";
+                
+                const walletPayImg = document.getElementById('wallet-pay-img');
+                const instantPayImg = document.getElementById('instant-pay-img');
+                if(walletPayImg && data.walletPayImage) walletPayImg.src = data.walletPayImage;
+                if(instantPayImg && data.instantPayImage) instantPayImg.src = data.instantPayImage;
+            }
+            dataLoadedFlags.payment = true; checkHideLoading();
+        }, (error) => {
+            console.error("Payment Settings Load Error:", error);
+            dataLoadedFlags.payment = true; checkHideLoading();
+        });
+    }
+    loadGlobalSettings();
+</script>
+</body>
+</html>
